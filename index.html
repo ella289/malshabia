@@ -1,0 +1,3024 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>מלשבייה - פרטי מלש״ב</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+
+    <style>
+        :root {
+            --primary: #002A99;
+            --primary-dark: #001F73;
+            --primary-light: #EAF0FF;
+            --bg: #EEF2F7;
+            --card: #FFFFFF;
+            --border: #E2E8F0;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --pill-green-bg: #DDF7EB;
+            --pill-green-txt: #0F8A5F;
+            --pill-blue-bg: #E0E9FF;
+            --pill-blue-txt: #002A99;
+            --pill-yellow-bg: #FEF3C7;
+            --pill-yellow-txt: #B45309;
+            --pill-red-bg: #FEE2E2;
+            --pill-red-txt: #DC2626;
+            --pill-gray-bg: #EEF2F6;
+            --pill-gray-txt: #475569;
+            --radius: 12px;
+            --shadow: 0 2px 8px rgba(0, 42, 153, 0.04);
+            --font-main: "Noto Sans Hebrew New", "Noto Sans Hebrew", "Segoe UI", Tahoma, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-main);
+        }
+
+        body {
+            background-color: #DDE3EC;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 400;
+            padding-bottom: 40px;
+        }
+
+        .monitor-19-frame {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: var(--bg);
+            min-height: 100vh;
+            box-shadow: 0 0 32px rgba(15, 23, 42, 0.14);
+            position: relative;
+        }
+
+        button,
+        input,
+        select {
+            font-family: var(--font-main);
+        }
+
+        svg.ico {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        /* Tooltips */
+        [data-tip] {
+            position: relative;
+        }
+
+        [data-tip]::after {
+            content: attr(data-tip);
+            position: absolute;
+            bottom: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%) translateY(3px);
+            background: #1E293B;
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.14s ease, transform 0.14s ease;
+            z-index: 95;
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+        }
+
+        [data-tip]:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .tip-bottom[data-tip]::after {
+            bottom: auto;
+            top: calc(100% + 6px);
+            transform: translateX(-50%) translateY(-3px);
+        }
+
+        .tip-bottom[data-tip]:hover::after {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Top Navbar */
+        .topbar {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 45;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.4px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-link {
+            padding: 6px 13px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .nav-link.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .channel-select {
+            background: var(--primary-light);
+            border: 1px solid #C2D1F7;
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box svg {
+            position: absolute;
+            right: 11px;
+            color: #94A3B8;
+            pointer-events: none;
+        }
+
+        .top-search {
+            background: #F1F4F9;
+            border: 1px solid transparent;
+            border-radius: 20px;
+            padding: 6px 32px 6px 12px;
+            font-size: 12.5px;
+            width: 175px;
+            color: var(--text-main);
+            outline: none;
+            transition: 0.15s;
+        }
+
+        .top-search:focus {
+            background: #fff;
+            border-color: var(--primary);
+        }
+
+        /* Shahar Unit Badge */
+        .shahar-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding-right: 10px;
+            margin-right: 2px;
+            border-right: 1px solid var(--border);
+            color: #475569;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .shahar-logo-img {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        /* Candidate Search Dropdown */
+        .search-results-dd {
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            width: 245px;
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+            padding: 6px;
+            display: none;
+            z-index: 95;
+        }
+
+        .search-results-dd.open {
+            display: block;
+        }
+
+        .search-res-item {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 10px;
+            text-align: right;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+        }
+
+        .search-res-item:hover,
+        .search-res-item.active {
+            background: var(--primary-light);
+        }
+
+        .search-res-name {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .search-res-sub {
+            font-size: 11px;
+            color: #64748B;
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-icon-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #F8FAFC;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .nav-icon-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: #C2D1F7;
+        }
+
+        .nav-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+            min-width: 185px;
+            padding: 6px;
+            display: none;
+            z-index: 80;
+        }
+
+        .nav-dropdown.open .nav-dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-item {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-align: right;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* View / Edit Switch */
+        .switch-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        body.is-editing .switch-box {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .sw-lbl {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .sw-lbl.on {
+            color: var(--primary);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 34px;
+            height: 18px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #CBD5E1;
+            transition: .25s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 12px;
+            width: 12px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .25s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--primary);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(16px);
+        }
+
+        /* Sticky Compact Candidate Bar */
+        .sticky-cand-bar {
+            position: sticky;
+            top: 56px;
+            z-index: 35;
+            background: rgba(234, 240, 255, 0.96);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid #C2D1F7;
+            padding: 6px 28px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            box-shadow: 0 4px 12px rgba(0, 42, 153, 0.08);
+        }
+
+        .sticky-cand-bar.show {
+            display: flex;
+        }
+
+        .sticky-cand-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sticky-cand-name {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.15;
+        }
+
+        .sticky-cand-ids {
+            display: flex;
+            flex-direction: column;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--primary);
+            opacity: 0.85;
+            line-height: 1.25;
+        }
+
+        .sticky-cand-kpis {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            font-size: 12px;
+            color: var(--text-main);
+        }
+
+        .sticky-cand-kpis strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Hero Section */
+        .hero-wrapper {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .cand-strip {
+            background: #EAF0FF;
+            padding: 11px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .cand-identity {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cand-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #D6E1FF;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cand-avatar svg {
+            width: 25px;
+            height: 25px;
+            fill: currentColor;
+        }
+
+        .cand-name {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .cand-ids {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 2px;
+            line-height: 1.25;
+        }
+
+        .cand-kpis {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-right: auto;
+            justify-content: flex-end;
+        }
+
+        .kpi-box {
+            text-align: left;
+            position: relative;
+        }
+
+        .kpi-lbl {
+            font-size: 11.5px;
+            color: #64748B;
+            margin-bottom: 1px;
+        }
+
+        .kpi-val {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .kpi-val small {
+            font-size: 12px;
+            font-weight: 700;
+            opacity: 0.85;
+        }
+
+        /* Profile Popover */
+        .profile-trigger {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border-bottom: 1px dashed #6082E0;
+        }
+
+        .profile-popover {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: -16px;
+            width: 240px;
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+            padding: 12px;
+            text-align: right;
+            z-index: 90;
+            display: none;
+        }
+
+        .profile-kpi:hover .profile-popover,
+        .profile-kpi.open .profile-popover {
+            display: block;
+        }
+
+        .popover-title {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .clauses-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            max-height: 168px;
+            overflow-y: auto;
+        }
+
+        .clause-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: #F8FAFC;
+            border: 1px solid #EEF2F6;
+            font-size: 12px;
+            color: var(--text-main);
+        }
+
+        .clause-row span {
+            color: var(--text-muted);
+            font-size: 11.5px;
+        }
+
+        .clause-row strong {
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 0.2px;
+        }
+
+        /* Hero Details */
+        .hero-details {
+            padding: 12px 28px 14px 28px;
+        }
+
+        .hero-4cols {
+            display: grid;
+            grid-template-columns: 2fr 0.95fr 0.7fr 0.95fr;
+            gap: 16px;
+        }
+
+        .col-block.sep {
+            border-right: 1px solid var(--border);
+            padding-right: 16px;
+        }
+
+        .col-heading {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #94A3B8;
+            margin-bottom: 5px;
+        }
+
+        .mini-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px 12px;
+        }
+
+        .mini-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 12px;
+        }
+
+        .mini-grid-1 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+
+        .f-lbl {
+            font-size: 10.5px;
+            color: #64748B;
+            margin-bottom: 1px;
+        }
+
+        .f-val {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .subtle-jump-link {
+            background: transparent;
+            border: none;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            text-decoration: none;
+            opacity: 0.85;
+            transition: opacity 0.15s ease;
+        }
+
+        .subtle-jump-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .subtle-jump-link.disabled {
+            color: #94A3B8;
+            cursor: default;
+            opacity: 0.9;
+            pointer-events: none;
+        }
+
+        /* Separate Indications Row */
+        .hero-ind-row {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #F1F5F9;
+        }
+
+        .ind-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .ind-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .ind-card {
+            min-width: 128px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+        }
+
+        .ind-card:hover {
+            transform: translateY(-1px);
+            border-color: #C2D1F7;
+            box-shadow: 0 3px 8px rgba(0, 42, 153, 0.08);
+        }
+
+        .ind-card-top {
+            background: #F4F6FA;
+            color: var(--text-main);
+            font-size: 11.5px;
+            font-weight: 700;
+            text-align: center;
+            padding: 3px 9px;
+            line-height: 1.3;
+        }
+
+        .ind-card-bottom {
+            font-size: 10.5px;
+            font-weight: 600;
+            text-align: center;
+            padding: 2px 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            line-height: 1.3;
+            color: var(--text-main);
+        }
+
+        .ind-card-bottom.status-green {
+            background: var(--pill-green-bg);
+        }
+
+        .ind-card-bottom.status-yellow {
+            background: var(--pill-yellow-bg);
+        }
+
+        .ind-card-bottom.status-red {
+            background: var(--pill-red-bg);
+        }
+
+        .ind-dot {
+            font-size: 11px;
+            line-height: 1;
+            color: var(--text-main);
+            opacity: 0.65;
+        }
+
+        /* Spacious 3-part row under Indications: Medical | Quality | Opinion */
+        .hero-3part-row {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #F1F5F9;
+            display: grid;
+            grid-template-columns: 0.9fr 1.05fr 1.35fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        .quality-bottom-link {
+            margin-top: 7px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .opinion-text {
+            font-size: 12px;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* Main Container */
+        .container {
+            padding: 16px 28px 36px 28px;
+        }
+
+        .section-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .bar-tools {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .round-icon-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #fff;
+            border: 1px solid var(--border);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .round-icon-btn:hover {
+            background: var(--primary-light);
+        }
+
+        .btn-records-drawer {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid #C2D1F7;
+            border-radius: 20px;
+            padding: 6px 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-records-drawer:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .empty-tabs-state {
+            background: var(--card);
+            border: 1px dashed #CBD5E1;
+            border-radius: var(--radius);
+            padding: 40px 20px;
+            text-align: center;
+            color: #64748B;
+        }
+
+        .empty-tabs-state h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .empty-tabs-state p {
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        /* Main Accordions — same width & height, left side styled like image_fb9141.jpg */
+        .accordion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .acc-card {
+            --acc-color: #002A99;
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--acc-color);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        body.is-editing .acc-card.can-edit {
+            box-shadow: 0 3px 14px rgba(0, 42, 153, 0.09);
+        }
+
+        .acc-header {
+            padding: 0;
+            min-height: 46px;
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+            background: #FFFFFF;
+        }
+
+        .acc-header:hover {
+            background: #FAFBFD;
+        }
+
+        .acc-right-part {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 16px;
+        }
+
+        .acc-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .acc-left-part {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .acc-code-block {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #F4F6FA;
+            color: var(--acc-color);
+            font-size: 16px;
+            font-weight: 800;
+            padding: 0 18px;
+            min-width: 82px;
+            letter-spacing: 0.4px;
+            border-right: 1px solid #E2E8F0;
+        }
+
+        .chevron {
+            transition: transform 0.2s;
+            color: #64748B;
+        }
+
+        .acc-card.open .chevron {
+            transform: rotate(180deg);
+            color: var(--acc-color);
+        }
+
+        /* אקורדיון באנימציה חלקה */
+        .acc-body {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 18px;
+            /* כשהוא סגור, אין פאדינג אנכי */
+            background: #FFFFFF;
+            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease;
+            /* גבול עליון עדין רק כשהוא פתוח */
+            border-top: 1px solid transparent;
+        }
+
+        .acc-card.open .acc-body {
+            max-height: 1200px;
+            /* ערך מספיק גדול כדי להכיל את הטבלה */
+            padding: 10px 18px 16px 18px;
+            border-top: 1px solid #F1F5F9;
+        }
+
+        /* Compact Score Cards for Ma'a & Quality */
+        .scores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+            gap: 7px;
+            margin-top: 4px;
+        }
+
+        .score-card {
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #FFFFFF;
+            text-align: center;
+        }
+
+        .score-card-top {
+            background: #F1F4F9;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 6px;
+            border-bottom: 1px solid #E2E8F0;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .score-card-bottom {
+            background: #FFFFFF;
+            color: #1E293B;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 4px 6px;
+            line-height: 1.2;
+        }
+
+        .opinions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px solid #F1F5F9;
+        }
+
+        .opinion-item {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 9px 12px;
+            text-align: right;
+        }
+
+        .opinion-item-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 3px;
+        }
+
+        .opinion-item-text {
+            font-size: 12px;
+            color: #334155;
+            line-height: 1.45;
+        }
+
+        .table-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2px 0 8px 0;
+            min-height: 30px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .table-tools-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .table-filter-input {
+            background: #F4F6FA;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 4px 30px 4px 10px;
+            font-size: 12px;
+            width: 170px;
+            outline: none;
+        }
+
+        .table-filter-input:focus {
+            border-color: var(--primary);
+            background: #fff;
+        }
+
+        /* Latest-only Calendar+Clock icon button with active badge */
+        .filter-icon-btn {
+            position: relative;
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: #F8FAFC;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .filter-icon-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: #C2D1F7;
+        }
+
+        .filter-icon-btn.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .active-badge-dot {
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 1.5px solid #fff;
+            display: none;
+        }
+
+        .filter-icon-btn.active .active-badge-dot {
+            display: block;
+        }
+
+        .btn-blue {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-blue:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-soft {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-soft:hover {
+            background: #D6E1FF;
+        }
+
+        .btn-ghost-danger {
+            background: transparent;
+            color: #DC2626;
+            border: 1px solid #FECACA;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-ghost-danger:hover {
+            background: var(--pill-red-bg);
+        }
+
+        .icon-only-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            color: #64748B;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: color 0.14s ease, background 0.14s ease;
+        }
+
+        .icon-only-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .icon-only-btn.del:hover {
+            background: var(--pill-red-bg);
+            color: #DC2626;
+        }
+
+        .icon-only-btn.primary {
+            background: var(--primary);
+            color: #FFFFFF;
+            width: 28px;
+            height: 28px;
+            border-radius: 9px;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+
+        .icon-only-btn.primary:hover {
+            background: var(--primary-dark);
+            color: #FFFFFF;
+        }
+
+        .icon-only-btn.primary.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.92);
+        }
+
+        /* Compact Fit-Without-Scroll Tables */
+        .inner-table-wrap {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table-scroll {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11.5px;
+            text-align: right;
+            white-space: normal;
+            table-layout: auto;
+        }
+
+        th {
+            background: #F4F6FA;
+            color: #64748B;
+            font-weight: 700;
+            padding: 6px 6px;
+            border-bottom: 1px solid var(--border);
+            line-height: 1.25;
+            font-size: 11px;
+        }
+
+        th.sortable {
+            cursor: pointer;
+            user-select: none;
+            transition: color 0.12s ease, background 0.12s ease;
+        }
+
+        th.sortable:hover {
+            background: #E9EEF6;
+            color: var(--primary);
+        }
+
+        .sort-arrow {
+            display: inline-block;
+            margin-right: 2px;
+            font-size: 9px;
+            opacity: 0.5;
+        }
+
+        th.sortable.active .sort-arrow {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        tbody tr {
+            min-height: 36px;
+            cursor: pointer;
+            transition: background 0.12s;
+        }
+
+        td {
+            padding: 5px 6px;
+            font-weight: 400;
+            border-bottom: 1px solid #F1F5F9;
+            color: var(--text-main);
+            vertical-align: middle;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+
+        th.actions-col,
+        td.actions-col {
+            width: 88px;
+            text-align: left;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background: #F8FAFC;
+        }
+
+        tbody tr.selected {
+            background: var(--primary-light);
+        }
+
+        .row-actions {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 2px;
+            height: 26px;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+        }
+
+        tbody tr:hover .row-actions,
+        tbody tr.selected .row-actions {
+            opacity: 1;
+        }
+
+        .status-pill {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 20px;
+            font-size: 10.5px;
+            font-weight: 700;
+            min-width: 58px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .sp-green {
+            background: var(--pill-green-bg);
+            color: var(--pill-green-txt);
+        }
+
+        .sp-blue {
+            background: var(--pill-blue-bg);
+            color: var(--pill-blue-txt);
+        }
+
+        .sp-yellow {
+            background: var(--pill-yellow-bg);
+            color: var(--pill-yellow-txt);
+        }
+
+        .sp-red {
+            background: var(--pill-red-bg);
+            color: var(--pill-red-txt);
+        }
+
+        .sp-gray {
+            background: var(--pill-gray-bg);
+            color: var(--pill-gray-txt);
+        }
+
+        /* Drawer */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.28);
+            backdrop-filter: blur(2px);
+            display: none;
+            z-index: 120;
+        }
+
+        .drawer-backdrop.open {
+            display: block;
+        }
+
+
+
+        .drawer-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 410px;
+            max-width: 92vw;
+            height: 100vh;
+            background: #FFFFFF;
+            box-shadow: 12px 0 36px rgba(15, 23, 42, 0.14);
+            display: flex;
+            flex-direction: column;
+            z-index: 130;
+        }
+
+        .drawer-header {
+            padding: 18px 20px 12px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .drawer-header h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .drawer-section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748B;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .preset-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #F4F6FA;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 6px 10px;
+            margin-bottom: 6px;
+        }
+
+        .preset-item-row.editing {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .preset-name-btn {
+            flex: 1;
+            text-align: right;
+            background: transparent;
+            border: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .preset-name-btn:hover {
+            color: var(--primary);
+        }
+
+        .preset-count {
+            font-size: 11px;
+            color: #64748B;
+            margin-left: 6px;
+        }
+
+        .preset-actions {
+            display: inline-flex;
+            gap: 2px;
+        }
+
+        .new-preset-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .new-preset-row input {
+            flex: 1;
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .drawer-check-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .drawer-check-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 11px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .drawer-check-item:hover {
+            background: #F8FAFC;
+        }
+
+        .drawer-check-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+        }
+
+        .drawer-check-left input {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--primary);
+        }
+
+        .drawer-code {
+            font-size: 11.5px;
+            color: #94A3B8;
+            font-weight: 700;
+        }
+
+        .drawer-footer {
+            padding: 12px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FAFBFD;
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.35);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 140;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #fff;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 650px;
+            padding: 22px 28px;
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.16);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .modal-top-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .modal-close-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: transparent;
+            border: none;
+            color: #64748B;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close-icon:hover {
+            background: #F1F5F9;
+            color: var(--text-main);
+        }
+
+        .modal-footer-left {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 18px;
+            min-height: 34px;
+        }
+
+        .fields-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 11px;
+            text-align: right;
+        }
+
+        .fg label {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+        }
+
+        .fg label .req {
+            color: #DC2626;
+            margin-right: 3px;
+        }
+
+        .fg input,
+        .fg select {
+            width: 100%;
+            padding: 7px 11px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            font-size: 13px;
+            background: #fff;
+        }
+
+        .fg input:disabled,
+        .fg select:disabled {
+            background: #F8FAFC;
+            color: var(--text-main);
+        }
+
+        .val-error-box {
+            background: var(--pill-red-bg);
+            color: var(--pill-red-txt);
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: none;
+        }
+
+        .fit-box {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: right;
+            font-size: 12.5px;
+            display: none;
+            line-height: 1.55;
+        }
+
+        .fit-box.pass {
+            display: block;
+            background: var(--pill-green-bg);
+            color: var(--pill-green-txt);
+        }
+
+        .fit-box.fail {
+            display: block;
+            background: var(--pill-red-bg);
+            color: var(--pill-red-txt);
+        }
+
+        /* Light, centered Snackbar matching system theme */
+        .toast-bar {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(12px);
+            background: #EAF0FF;
+            color: #002A99;
+            border: 1px solid #C2D1F7;
+            padding: 10px 20px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(0, 42, 153, 0.14);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+
+        .toast-bar.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast-bar.show {
+            display: flex;
+        }
+
+        .logo-icon {
+            height: 28px;
+            /* תתאימי ל-24px–32px לפי גובה ה-Topbar */
+            width: auto;
+            /* שומר על יחס גובה-רוחב מקורי */
+            max-width: 120px;
+            /* הגנה למקרה שהתמונה רחבה */
+            object-fit: contain;
+            /* מונע עיוות או חיתוך */
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="monitor-19-frame">
+        <!-- Top Navbar -->
+        <header class="topbar">
+            <div class="topbar-right">
+                <div class="logo">מלשבייה</div>
+                <nav class="nav-links">
+                    <span class="nav-link">דף הבית</span>
+                    <span class="nav-link active">פרטי מלש״ב</span>
+                </nav>
+            </div>
+            <div class="topbar-left">
+                <select id="channelSelect" class="channel-select" onchange="onChannelChange()" title="בחירת ערוץ מוקד">
+                    <option value="phone">מוקד: טלפוני</option>
+                    <option value="whatsapp">מוקד: וואטסאפ</option>
+                    <option value="digital">מוקד: דיגיטלי</option>
+                </select>
+
+                <!-- Candidate Search -->
+                <div class="search-box" id="candSearchBox">
+                    <svg class="ico" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="text" id="candSearchInput" class="top-search" placeholder="חיפוש מלש״ב"
+                        onfocus="renderCandidateSearch()" oninput="renderCandidateSearch()" />
+                    <div class="search-results-dd" id="candSearchDD"></div>
+                </div>
+
+                <div class="switch-box tip-bottom" data-tip="Ctrl + F1">
+                    <span class="sw-lbl on" id="lblView" onclick="setEditMode(false)">צפייה</span>
+                    <label class="switch">
+                        <input type="checkbox" id="modeSwitch" onchange="setEditMode(this.checked)" />
+                        <span class="slider"></span>
+                    </label>
+                    <span class="sw-lbl" id="lblEdit" onclick="setEditMode(true)">עריכה</span>
+                </div>
+
+                <!-- Standalone Print Button -->
+                <button type="button" class="nav-icon-btn tip-bottom" onclick="window.print()" data-tip="הדפסה">
+                    <svg class="ico" viewBox="0 0 24 24">
+                        <polyline points="6 9 6 2 18 2 18 9" />
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                        <rect x="6" y="14" width="12" height="8" />
+                    </svg>
+                </button>
+
+                <!-- Links Dropdown -->
+                <div class="nav-dropdown" id="linksDropdown">
+                    <button type="button" class="nav-icon-btn tip-bottom" onclick="toggleLinksDropdown(event)"
+                        data-tip="קישורים">
+                        <svg class="ico" viewBox="0 0 24 24">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                        </svg>
+                    </button>
+                    <div class="nav-dropdown-menu">
+                        <button type="button" class="dropdown-item"
+                            onclick="showToast('פתיחת מסך צפייה במסמכים'); closeLinksDropdown();">
+                            <svg class="ico" viewBox="0 0 24 24">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                            </svg>
+                            <span>צפייה במסמכים</span>
+                        </button>
+                        <button type="button" class="dropdown-item"
+                            onclick="showToast('פתיחת PB30'); closeLinksDropdown();">
+                            <svg class="ico" viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <line x1="9" y1="3" x2="9" y2="21" />
+                            </svg>
+                            <span>PB30</span>
+                        </button>
+                        <button type="button" class="dropdown-item"
+                            onclick="showToast('פתיחת קיוסק'); closeLinksDropdown();">
+                            <svg class="ico" viewBox="0 0 24 24">
+                                <rect x="2" y="3" width="20" height="14" rx="2" />
+                                <line x1="8" y1="21" x2="16" y2="21" />
+                                <line x1="12" y1="17" x2="12" y2="21" />
+                            </svg>
+                            <span>קיוסק</span>
+                        </button>
+                        <button type="button" class="dropdown-item"
+                            onclick="showToast('פתיחת שאלונים'); closeLinksDropdown();">
+                            <svg class="ico" viewBox="0 0 24 24">
+                                <path d="M9 11l3 3L22 4" />
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                            </svg>
+                            <span>שאלונים</span>
+                        </button>
+                        <button type="button" class="dropdown-item" onclick="openFitModal(); closeLinksDropdown();">
+                            <svg class="ico" style="color:var(--primary);" viewBox="0 0 24 24">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                            <span>הרצת התאמה</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Shahar Unit Badge -->
+                <div class="shahar-badge">
+                    <img src="ShacharLogo.png" alt="לוגו שחר" class="logo-icon" /> <span>פותח ביחידת שחר</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sticky Compact Candidate Bar -->
+        <div class="sticky-cand-bar" id="stickyCandBar">
+            <div class="sticky-cand-right">
+                <div class="sticky-cand-name" id="st_name">נתנאל בן ציון</div>
+                <div class="sticky-cand-ids">
+                    <span id="st_ma">מ.א 95684578</span>
+                    <span id="st_tz">ת.ז 209842881</span>
+                </div>
+            </div>
+            <div class="sticky-cand-kpis">
+                <span>פרופיל: <strong id="st_profile">97 (3)</strong></span>
+                <span>דפ״ר: <strong id="st_dapar">60</strong></span>
+                <span>סטטוס: <strong id="st_status">1</strong></span>
+                <span>תאריך גיוס: <strong id="st_recruitDate">18.08.2020</strong></span>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="hero-wrapper" id="heroWrapper"></section>
+
+        <!-- Main Accordions Section -->
+        <div class="container">
+            <div class="section-bar">
+                <div class="section-title">נתוני מלש״ב</div>
+                <div class="bar-tools">
+                    <button type="button" class="round-icon-btn" onclick="toggleAll(true)" data-tip="פתח הכל">
+                        <svg class="ico" viewBox="0 0 24 24">
+                            <polyline points="7 13 12 18 17 13" />
+                            <polyline points="7 6 12 11 17 6" />
+                        </svg>
+                    </button>
+                    <button type="button" class="round-icon-btn" onclick="toggleAll(false)" data-tip="סגור הכל">
+                        <svg class="ico" viewBox="0 0 24 24">
+                            <polyline points="17 11 12 6 7 11" />
+                            <polyline points="17 18 12 13 7 18" />
+                        </svg>
+                    </button>
+                    <button type="button" class="btn-records-drawer" onclick="openRecordsDrawer()">
+                        <svg class="ico" viewBox="0 0 24 24">
+                            <line x1="8" y1="6" x2="21" y2="6" />
+                            <line x1="8" y1="12" x2="21" y2="12" />
+                            <line x1="8" y1="18" x2="21" y2="18" />
+                            <line x1="3" y1="6" x2="3.01" y2="6" />
+                            <line x1="3" y1="12" x2="3.01" y2="12" />
+                            <line x1="3" y1="18" x2="3.01" y2="18" />
+                        </svg>
+                        <span>תצוגת רשומות</span>
+                    </button>
+                </div>
+            </div>
+            <div class="accordion-list" id="accordionList"></div>
+        </div>
+    </div>
+
+    <!-- Left Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeRecordsDrawer()">
+        <aside class="drawer-panel" onclick="event.stopPropagation()">
+            <div class="drawer-header">
+                <h3>תצוגת רשומות</h3>
+                <button type="button" class="modal-close-icon" onclick="closeRecordsDrawer()" data-tip="סגירה">
+                    <svg class="ico" viewBox="0 0 24 24">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div class="drawer-body">
+                <div class="search-box" style="width:100%;">
+                    <svg class="ico" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                    <input type="text" id="drawerSearchInput" class="table-filter-input" style="width:100%;"
+                        placeholder="חיפוש" oninput="renderDrawerList()" />
+                </div>
+                <div>
+                    <div class="drawer-section-title"><span>קבוצות מועדפות (<span
+                                id="presetCountLbl">0</span>/10)</span></div>
+                    <div id="presetList"></div>
+                    <div class="new-preset-row">
+                        <input type="text" id="newPresetName" placeholder="שם לקבוצה..." />
+                        <button type="button" class="btn-soft" id="savePresetBtn" onclick="saveOrUpdatePreset()">שמור
+                            קבוצה</button>
+                        <button type="button" class="btn-soft" id="cancelPresetEditBtn"
+                            style="display:none; background:#F1F5F9; color:#475569;"
+                            onclick="cancelPresetEdit()">ביטול</button>
+                    </div>
+                </div>
+                <div>
+                    <div class="drawer-section-title">
+                        <span>לשוניות להצגה</span>
+                        <a style="color:var(--primary); cursor:pointer; font-size:11.5px;"
+                            onclick="setAllDrawerChecks(true)">בחר הכל</a>
+                    </div>
+                    <div class="drawer-check-list" id="drawerCheckList"></div>
+                </div>
+            </div>
+            <div class="drawer-footer">
+                <button type="button" class="btn-ghost-danger" onclick="resetAllSelectedRecords()">איפוס רשומות</button>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn-soft" onclick="closeRecordsDrawer()">ביטול</button>
+                    <button type="button" class="btn-blue" onclick="applyDrawerSelection()">שמירה</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Record Modal -->
+    <div class="modal-backdrop" id="recordModal">
+        <div class="modal-card">
+            <div id="modalDynamicBody"></div>
+        </div>
+    </div>
+
+    <!-- Target Fit Modal -->
+    <div class="modal-backdrop" id="fitModal">
+        <div class="modal-card" style="max-width:460px;">
+            <div class="modal-top-header">
+                <div>
+                    <h3 style="font-size:17px; font-weight:700; margin-bottom:2px;">הרצת התאמה</h3>
+                    <p style="font-size:12px; color:var(--text-muted);" id="fitModalSub">בדיקת עמידה בתנאי סף מול נתוני
+                        המלש״ב</p>
+                </div>
+                <div class="modal-top-actions">
+                    <button type="button" class="modal-close-icon" onclick="closeFitModal()" data-tip="סגירה">
+                        <svg class="ico" viewBox="0 0 24 24">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="fg">
+                <label>תפקיד / משרה מבוקשת<span class="req">*</span></label>
+                <select id="targetSelect">
+                    <option value="golani">לוחם גולני (27393850)</option>
+                    <option value="mamram">תכניתן / בסמ״ח - ממר״ם (27393910)</option>
+                    <option value="officer">קצונה ייעודית - לוגיסטיקה (27393990)</option>
+                </select>
+            </div>
+            <div style="margin-top:12px;">
+                <button type="button" class="btn-blue" style="width:100%; justify-content:center;"
+                    onclick="evaluateFit()">הרץ בדיקת התאמה</button>
+            </div>
+            <div id="fitResult" class="fit-box"></div>
+            <div class="modal-footer-left">
+                <button type="button" class="btn-blue" id="saveFitBtn" style="display:none;"
+                    onclick="saveFitResult()">הוסף משרה מאושרת</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unsaved Changes Modal -->
+    <div class="modal-backdrop" id="discardConfirmModal" style="z-index: 160;">
+        <div class="modal-card" style="max-width:420px; text-align:center;">
+            <div class="modal-top-header"
+                style="border-bottom:none; margin-bottom:0; padding-bottom:0; justify-content:flex-end;">
+                <button type="button" class="modal-close-icon" onclick="closeDiscardModal()" data-tip="חזרה">
+                    <svg class="ico" viewBox="0 0 24 24">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <div style="padding: 4px 12px 10px 12px;">
+                <h3 style="font-size:17px; font-weight:700; margin-bottom:6px;">יש שינויים שלא נשמרו</h3>
+                <p style="font-size:13.5px; color:#475569; line-height:1.6;">האם תרצה לשמור את השינויים לפני היציאה ממצב
+                    עריכה?</p>
+            </div>
+            <div class="modal-footer-left" style="justify-content:center; margin-top:16px; gap:8px;">
+                <button type="button" class="btn-soft" onclick="closeDiscardModal()">המשך עריכה</button>
+                <button type="button" class="btn-ghost-danger" onclick="confirmDiscardAction()">בטל שינויים</button>
+                <button type="button" class="btn-blue" onclick="saveAndContinueAction()">שמור</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-bar" id="toastBar">
+        <svg class="ico" style="color:#34D399;" viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12" />
+        </svg>
+        <span id="toastText">הפעולה בוצעה בהצלחה</span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'malshabia_demo_state_v9';
+        const AUDIT_CODES = ['4002', '9125', '9126', '9142', '9148'];
+        const sortState = {};
+
+        /* Colors matched to image_fb9141.jpg */
+        const TAB_COLORS = {
+            maa: { color: '#16A34A' },
+            quality: { color: '#002A99' },
+            '0105': { color: '#0D9488' },
+            '9160': { color: '#002A99' },
+            '9148': { color: '#16A34A' },
+            '9126': { color: '#9D174D' },
+            '9125': { color: '#0D9488' },
+            '4002': { color: '#002A99' },
+            '9100': { color: '#16A34A' },
+            '4000': { color: '#9D174D' },
+            '9114': { color: '#0D9488' },
+            '9116': { color: '#002A99' },
+            '9142': { color: '#64748B' }
+        };
+
+        const CANDIDATES = [
+            {
+                id: 'netanel',
+                name: 'נתנאל בן ציון',
+                ma: '95684578', tz: '209842881',
+                profile: 97, clauses: ['68921', '68143', '68989'],
+                weight: 68, height: 172, kahas: 88, sr: 6,
+                dapar: 60, status: '1', statusReason: 'רגיל 01', range: 'גיוס רגיל', recruitDate: '18.08.2020',
+                birthDate: '29.05.05', age: '18.4', city: 'תל אביב / 7', religion: 'יהודי',
+                marital: 'רווק', phone: '050-1234567', father: 'ישראל בן ציון', mother: 'מיכל בן ציון',
+                birthCountry: 'ישראל', citizenship: 'ישראלית', aliyaDate: '10.06.2015', extraCitizenship: 'אמריקאית',
+                bureau: 'לשכת גיוס טבריה', recruitPlace: 'טבריה', school: 'תיכון עירוני א׳ - תל אביב', currentTarget: 'לוחם גולני',
+                socio: '7', planning: '3', officerFit: 'מתאים', years: '12',
+                opinion: 'מנכיח בשגרה את קשריו שמתאים לו בעוד שמתעדף דרישות מסוימות בביס ולכן קורה שמתרופף וכן עושה צעד מינורי מול מכשול ולא מתוכנן. ממצע נמך',
+                hasMaa: true,
+                maaScores: [
+                    { label: 'הדרכה', value: '5' }, { label: 'פיקוד', value: '4' }, { label: 'טיפול באדם', value: '4' },
+                    { label: 'עבודת צוות', value: '5' }, { label: 'בגרות ובשלות', value: '4' }, { label: 'עיבוד מידע', value: '3' },
+                    { label: 'התנהגות מסגרתית', value: '4' }, { label: 'השקעה והתמדה', value: '5' }, { label: 'גמישות מחשבתית', value: '4' },
+                    { label: 'קשב מתמשך', value: '3' }, { label: 'מנהל וארגון', value: '4' }, { label: 'טכני - הפעלה', value: '3' },
+                    { label: 'תפיסה מרחבית', value: '4' }, { label: 'טכני - אחזקה', value: '2' }, { label: 'קשב סלקטיבי', value: '4' }, { label: 'תגובתיות', value: '5' }
+                ],
+                indications: [
+                    { id: 102, title: 'רישום פלילי', status: 'מאושר 17.12.2023', cls: 'status-green' },
+                    { id: 101, title: 'רגישות לחלב ומוצריו', status: 'בתהליך 17.12.2023', cls: 'status-yellow' },
+                    { id: 103, title: 'רגישות לחלב ומוצריו', status: 'לא מאושר 17.12.2023', cls: 'status-red' }
+                ]
+            },
+            {
+                id: 'noa',
+                name: 'נועה כהן',
+                ma: '88421034', tz: '318452901',
+                profile: 97, clauses: [],
+                weight: 56, height: 165, kahas: 0, sr: 7,
+                dapar: 80, status: '1', statusReason: 'רגיל 01', range: 'גיוס רגיל', recruitDate: '12.11.2027',
+                birthDate: '14.02.08', age: '18.1', city: 'רמת השרון / 9', religion: 'יהודיה',
+                marital: 'רווקה', phone: '052-8899001', father: 'דוד כהן', mother: 'שרה כהן',
+                birthCountry: 'ישראל', citizenship: 'ישראלית', aliyaDate: '-', extraCitizenship: '-',
+                bureau: 'תל השומר', recruitPlace: 'תל השומר', school: 'רוטברג - רמת השרון', currentTarget: 'תכניתנית ממר״ם',
+                socio: '9', planning: '5', officerFit: 'מתאים ביותר', years: '12',
+                opinion: 'מועמדת בעלת חשיבה אנליטית גבוהה, יכולת למידה עצמאית מעולה ומוטיבציה גבוהה לשירות טכנולוגי.',
+                hasMaa: true,
+                maaScores: [
+                    { label: 'הדרכה', value: '4' }, { label: 'פיקוד', value: '4' }, { label: 'טיפול באדם', value: '5' },
+                    { label: 'עבודת צוות', value: '5' }, { label: 'עיבוד מידע', value: '5' }, { label: 'גמישות מחשבתית', value: '5' },
+                    { label: 'קשב מתמשך', value: '5' }, { label: 'מנהל וארגון', value: '4' }, { label: 'תפיסה מרחבית', value: '4' }
+                ],
+                indications: [
+                    { id: 102, title: 'אישור ביטחוני', status: 'מאושר 01.10.2026', cls: 'status-green' }
+                ]
+            },
+            {
+                id: 'itai',
+                name: 'איתי לוי',
+                ma: '91234567', tz: '214908776',
+                profile: 64, clauses: ['68110', '68221', '68304', '68455', '68519', '68602', '68914'],
+                weight: 74, height: 179, kahas: 40, sr: 4,
+                dapar: 50, status: '2', statusReason: 'בבחינה 04', range: 'גיוס עורפי', recruitDate: '05.03.2027',
+                birthDate: '03.09.07', age: '19.3', city: 'חיפה / 6', religion: 'יהודי',
+                marital: 'רווק', phone: '054-3322110', father: 'משה לוי', mother: 'רונית לוי',
+                birthCountry: 'ישראל', citizenship: 'ישראלית', aliyaDate: '-', extraCitizenship: '-',
+                bureau: 'לשכת גיוס חיפה', recruitPlace: 'חיפה', school: 'תיכון ליאו בק', currentTarget: 'מש״ק תכנון',
+                socio: '6', planning: '2', officerFit: 'לא מתאים', years: '12',
+                opinion: 'טרם השלים תחנות יום המא״ה עקב דחייה רפואית. מומלץ לשיבוץ עורפי.',
+                hasMaa: false,
+                maaScores: [],
+                indications: [
+                    { id: 101, title: 'התאמה רפואית', status: 'בתהליך 10.12.2026', cls: 'status-yellow' }
+                ]
+            },
+            {
+                id: 'tamar',
+                name: 'תמר אברהמי',
+                ma: '77654321', tz: '325678114',
+                profile: 21, clauses: ['31617', '68990'],
+                weight: 52, height: 162, kahas: 41, sr: 2,
+                dapar: 70, status: '9', statusReason: 'פטור רפואי 12', range: 'פטור', recruitDate: '-',
+                birthDate: '22.11.07', age: '19.0', city: 'ירושלים / 5', religion: 'יהודיה',
+                marital: 'רווקה', phone: '058-7766554', father: 'יוסי אברהמי', mother: 'דנה אברהמי',
+                birthCountry: 'ישראל', citizenship: 'ישראלית', aliyaDate: '-', extraCitizenship: 'צרפתית',
+                bureau: 'לשכת גיוס ירושלים', recruitPlace: '-', school: 'תיכון זיו', currentTarget: 'התנדבות (אופציונלי)',
+                socio: '5', planning: '4', officerFit: 'לא נבדק', years: '12',
+                opinion: 'חוו״ד קצרה.',
+                hasMaa: true,
+                maaScores: [
+                    { label: 'הדרכה', value: '5' }, { label: 'טיפול באדם', value: '5' }, { label: 'עיבוד מידע', value: '4' }
+                ],
+                indications: [
+                    { id: 103, title: 'בקשת התנדבות', status: 'לא מאושר 02.11.2026', cls: 'status-red' }
+                ]
+            }
+        ];
+
+        let activeCandidate = CANDIDATES[0];
+
+        const ICONS = {
+            chevron: `<svg class="ico chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>`,
+            edit: `<svg class="ico" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`,
+            move: `<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+            copy: `<svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+            trash: `<svg class="ico" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>`,
+            cancel: `<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`,
+            plus: `<svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+            close: `<svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+            search: `<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+            lock: `<svg class="ico" style="width:13px;height:13px;color:#94A3B8;" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+            calClock: `<svg class="ico" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="16.5" cy="16.5" r="4.5"/><polyline points="16.5 14.5 16.5 16.5 18 17.5"/></svg>`,
+            alert: `<svg class="ico" style="width:34px;height:34px;color:#D97706;" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
+        };
+
+        const infotypes = [
+            {
+                code: 'maa', title: 'ציוני יום המא״ה', type: 'scores', open: false,
+                permissions: { phone: { canEdit: false, subtypes: [], actions: [] }, whatsapp: { canEdit: false, subtypes: [], actions: [] }, digital: { canEdit: false, subtypes: [], actions: [] } },
+                scores: []
+            },
+            {
+                code: 'quality', title: 'נתוני איכות', type: 'quality', open: false,
+                permissions: { phone: { canEdit: false, subtypes: [], actions: [] }, whatsapp: { canEdit: false, subtypes: [], actions: [] }, digital: { canEdit: false, subtypes: [], actions: [] } },
+                scores: [],
+                opinions: []
+            },
+            {
+                code: '0105', title: 'פרטי התקשרות', lastUpdated: '15.12.2026', open: true, filterText: '', addLabel: 'יצירת רשומה',
+                permissions: {
+                    phone: { canEdit: true, subtypes: ['10 - טלפון נייד מלש״ב', '110 - טלפון נייד נוסף', '120 - טלפון הורה/בית', '121 - מייל מלש״ב', '122 - מייל נוסף'], actions: ['create', 'update', 'delete'] },
+                    whatsapp: { canEdit: true, subtypes: ['10 - טלפון נייד מלש״ב', '110 - טלפון נייד נוסף'], actions: ['create', 'delete'] },
+                    digital: { canEdit: false, subtypes: [], actions: [] }
+                },
+                columns: [
+                    { key: 'subtype', label: 'תת-סוג', required: true }, { key: 'prefix', label: 'קידומת', required: true },
+                    { key: 'value', label: 'טלפון / מייל', required: true }, { key: 'primary', label: 'עיקרי', required: true }
+                ],
+                records: [
+                    { id: 1051, start: '10.01.2026', end: 'ללא הגבלה', status: 'פעיל', pillClass: 'sp-green', data: { subtype: '10', prefix: '050', value: '1234567', primary: 'כן' } },
+                    { id: 1052, start: '10.01.2026', end: 'ללא הגבלה', status: 'פעיל', pillClass: 'sp-green', data: { subtype: '121', prefix: '-', value: 'netanel.bz@mail.com', primary: 'לא' } },
+                    { id: 1053, start: '15.03.2026', end: 'ללא הגבלה', status: 'פעיל', pillClass: 'sp-green', data: { subtype: '120', prefix: '052', value: '7654321', primary: 'לא' } }
+                ]
+            },
+            {
+                code: '9160', title: 'זימונים / אירועים', lastUpdated: '14.12.2026', open: true, filterText: '', addLabel: 'יצירת זימון / אירוע',
+                permissions: {
+                    phone: { canEdit: true, subtypes: ['01 - מיון ראשוני (צו ראשון)', '02 - מיון מתקדם (מיוני סיירות)', '03 - גיוס'], actions: ['create', 'update', 'move', 'cancel'] },
+                    whatsapp: { canEdit: true, subtypes: ['01 - מיון ראשוני (צו ראשון)', '02 - מיון מתקדם (מיוני סיירות)'], actions: ['create', 'update', 'move', 'cancel'] },
+                    digital: { canEdit: true, subtypes: ['02 - מיון מתקדם (מיוני סיירות)'], actions: ['create', 'update', 'move'] }
+                },
+                columns: [
+                    { key: 'subtype', label: 'תת-סוג', required: true }, { key: 'eventType', label: 'סוג אירוע', required: true },
+                    { key: 'dateTime', label: 'תאריך ושעה', required: true }, { key: 'location', label: 'התייצבות', required: true },
+                    { key: 'statusReason', label: 'סיבת סטטוס', required: true }
+                ],
+                records: [
+                    { id: 9161, start: '20.12.2026', end: '20.12.2026', status: 'זומן', pillClass: 'sp-blue', data: { subtype: '02', eventType: 'יום סיירות - חורף', dateTime: '20.12.2026 07:30', location: 'מכון וינגייט', statusReason: 'איתור לוחמה התנדבותית' } },
+                    { id: 9162, start: '04.01.2027', end: '04.01.2027', status: 'פתוח', pillClass: 'sp-yellow', data: { subtype: '01', eventType: 'יום המא״ה', dateTime: '04.01.2027 08:00', location: 'לשכת גיוס טבריה', statusReason: 'השלמת תחנות מיון' } },
+                    { id: 9163, start: '18.08.2027', end: '18.08.2027', status: 'מתוכנן', pillClass: 'sp-green', data: { subtype: '03', eventType: 'צו גיוס ראשי', dateTime: '18.08.2027 07:30', location: 'תל השומר', statusReason: 'גיוס סדיר' } }
+                ]
+            },
+            {
+                code: '9148', title: 'התייחסויות והערות', lastUpdated: '12.12.2026', open: false, filterText: '', addLabel: 'יצירת התייחסות / הערה',
+                permissions: {
+                    phone: { canEdit: true, subtypes: ['02 - התייחסות כללית', '04 - התייחסות מדור', '05 - הערת מוקד', '18 - דפ״ר חוזר / שינוי לשכה'], actions: ['create', 'update'] },
+                    whatsapp: { canEdit: true, subtypes: ['05 - הערת וואטסאפ'], actions: ['create'] },
+                    digital: { canEdit: true, subtypes: ['01 - פנייה דיגיטלית', '02 - בירור פרטים', '03 - עדכון מסמכים'], actions: ['create', 'update', 'delete'] }
+                },
+                columns: [
+                    { key: 'subtype', label: 'תת-סוג', required: true }, { key: 'reason', label: 'סיבה', required: true },
+                    { key: 'unit', label: 'מדור / גורם', required: true }, { key: 'objType', label: 'אובייקט', required: false },
+                    { key: 'text', label: 'התייחסות', required: true }
+                ],
+                records: [
+                    { id: 9141, start: '12.12.2026', end: 'ללא הגבלה', status: 'פעיל', pillClass: 'sp-green', updatedBy: 'עדי שערי', updatedAt: '12.12.2026 14:20', data: { subtype: '05', reason: 'דפ״ר חוזר', unit: 'מדור מיון וגיוס', objType: 'מלש״ב', text: 'אושרה בקשת דפ״ר חוזר לאחר הגשת המלצות' } },
+                    { id: 9142, start: '01.11.2026', end: 'ללא הגבלה', status: 'פעיל', pillClass: 'sp-blue', updatedBy: 'יובל מנישריאן', updatedAt: '02.11.2026 09:45', data: { subtype: '01', reason: 'בירור שיבוץ', unit: 'מוקד דיגיטלי', objType: 'יעד', text: 'המלש״ב פנה לבירור מועד מיון סיירות חורף' } }
+                ]
+            },
+            {
+                code: '9126', title: 'בקשות', lastUpdated: '13.12.2026', open: false, filterText: '', addLabel: 'יצירת בקשה חדשה',
+                permissions: {
+                    phone: { canEdit: true, subtypes: ['72 - בקשת דחיית/הקדמת גיוס טלפונית'], actions: ['create', 'update'] },
+                    whatsapp: { canEdit: true, subtypes: ['60 - בקשת מוקד וואטסאפ'], actions: ['create'] },
+                    digital: { canEdit: true, subtypes: ['27 - בקשה דיגיטלית כללית', '44 - בקשת מיון', '72 - בקשת דחיית/הקדמת גיוס'], actions: ['create', 'update', 'delete', 'cancel'] }
+                },
+                columns: [
+                    { key: 'subtype', label: 'תת-סוג', required: true }, { key: 'reqStatus', label: 'סטטוס בקשה', required: true },
+                    { key: 'reqReason', label: 'סיבת סטטוס', required: true }, { key: 'noRecruitBefore', label: 'לא לפני', required: false },
+                    { key: 'reviewer', label: 'גורם מאשר', required: true }
+                ],
+                records: [
+                    { id: 9121, start: '13.12.2026', end: 'ללא הגבלה', status: 'בטיפול', pillClass: 'sp-yellow', updatedBy: 'ליאת אלטל', updatedAt: '13.12.2026 11:10', data: { subtype: '72', reqStatus: 'בבחינת גורם מקצועי', reqReason: 'השלמת בגרויות', noRecruitBefore: '01.07.2027', reviewer: 'מדור תנועה' } },
+                    { id: 9122, start: '20.11.2026', end: 'ללא הגבלה', status: 'אושר', pillClass: 'sp-green', updatedBy: 'ירין שטרית', updatedAt: '21.11.2026 16:05', data: { subtype: '44', reqStatus: 'אושר', reqReason: 'בקשת מיון סיירות', noRecruitBefore: '-', reviewer: 'ענף מיון' } }
+                ]
+            },
+            {
+                code: '9125', title: 'פעילויות', lastUpdated: '10.12.2026', open: false, filterText: '', addLabel: 'יצירת פעילות',
+                permissions: {
+                    phone: { canEdit: true, subtypes: ['77 - פעילות מוקד טלפוני'], actions: ['create', 'update'] },
+                    whatsapp: { canEdit: false, subtypes: [], actions: [] },
+                    digital: { canEdit: true, subtypes: ['77 - פעילות מוקד דיגיטלי'], actions: ['create', 'update'] }
+                },
+                columns: [
+                    { key: 'subtype', label: 'תת-סוג', required: true }, { key: 'actCode', label: 'קוד פעילות', required: true },
+                    { key: 'actStatus', label: 'סטטוס', required: true }, { key: 'lateDate', label: 'מאחר לתאריך', required: true },
+                    { key: 'notes', label: 'הערות', required: false }
+                ],
+                records: [
+                    { id: 91251, start: '10.12.2026', end: 'ללא הגבלה', status: 'בוצע', pillClass: 'sp-green', updatedBy: 'אלה דלל', updatedAt: '10.12.2026 13:30', data: { subtype: '77', actCode: '410 - אימות נתונים', actStatus: 'הושלם', lateDate: '-', notes: 'אומתו פרטי השכלה וכתובת מול המלש״ב' } }
+                ]
+            },
+            {
+                code: '4002', title: 'משרות', lastUpdated: '15.12.2026', open: true, filterText: '', onlyLatestJobs: true, addLabel: 'יצירת משרה',
+                permissions: {
+                    phone: { canEdit: true, subtypes: ['כללי - משרה כללית / סיירות'], actions: ['create', 'update'] },
+                    whatsapp: { canEdit: false, subtypes: [], actions: [] },
+                    digital: { canEdit: true, subtypes: ['כללי - עדכון משרה'], actions: ['update'] }
+                },
+                columns: [
+                    { key: 'jobName', label: 'יעד', required: true },
+                    { key: 'statusReason', label: 'סיבת סטטוס', required: true },
+                    { key: 'ceiling', label: 'חוקת גג', required: true },
+                    { key: 'season', label: 'עונה', required: false },
+                    { key: 'closeReason', label: 'סגירה', required: false },
+                    { key: 'notes', label: 'הערה', required: false }
+                ],
+                records: [
+                    { id: 40023, isLatest: false, start: '14.05.2026', end: '01.12.2026', status: 'נסגר', pillClass: 'sp-gray', updatedBy: 'עדי שערי', updatedAt: '01.12.2026 10:15', data: { jobName: 'כל״צ כללי', statusReason: 'הועבר ללוחמה', ceiling: 'כללי', season: 'קיץ 26', closeReason: 'שינוי יעד', notes: 'היסטורית' } },
+                    { id: 40022, isLatest: true, start: '02.12.2026', end: 'ללא הגבלה', status: 'בתהליך מיון', pillClass: 'sp-blue', updatedBy: 'יובל מנישריאן', updatedAt: '03.12.2026 08:50', data: { jobName: 'לחימה התנדבותית - סיירות', statusReason: 'זומן למיון', ceiling: 'קד״צ', season: 'חורף 27', closeReason: '-', notes: 'פתוח לנציגים' } },
+                    { id: 40021, isLatest: true, start: '15.12.2026', end: 'ללא הגבלה', status: 'מיועד לשיבוץ', pillClass: 'sp-green', updatedBy: 'אלה דלל', updatedAt: '15.12.2026 15:40', data: { jobName: 'לוחם גולני (27393850)', statusReason: 'עמידה בתנאי סף', ceiling: 'לחימה', season: 'אוגוסט 27', closeReason: '-', notes: 'עדכני' } }
+                ]
+            },
+            {
+                code: '9100', title: 'אינדיקציות', lastUpdated: '11.12.2026', open: false, filterText: '', addLabel: 'יצירת אינדיקציה',
+                permissions: {
+                    phone: { canEdit: false, subtypes: [], actions: [] },
+                    whatsapp: { canEdit: false, subtypes: [], actions: [] },
+                    digital: { canEdit: true, subtypes: ['08 - אינדיקציית משל״קי בנ״ש'], actions: ['create', 'update'] }
+                },
+                columns: [
+                    { key: 'subtype', label: 'תת-סוג', required: true }, { key: 'title', label: 'שם אינדיקציה', required: true },
+                    { key: 'reason', label: 'סיבה / סיווג', required: true }, { key: 'missingItem', label: 'מה חסר', required: false }
+                ],
+                records: [
+                    { id: 101, start: '11.12.2026', end: 'ללא הגבלה', status: 'בתהליך', pillClass: 'sp-yellow', data: { subtype: '08', title: 'רגישות לחלב ומוצריו', reason: 'רפואי', missingItem: 'נדרש אישור אלרגולוג עדכני לחידוש תוקף ההקלה', fullContent: 'אינדיקציית רגישות לחלב ומוצריו. המסמך הרפואי הקיים בתוקף עד סוף הרבעון; חסר סיכום ביקור מומחה מעודכן.' } },
+                    { id: 102, start: '03.10.2026', end: 'ללא הגבלה', status: 'מאושר', pillClass: 'sp-green', data: { subtype: '08', title: 'רישום פלילי', reason: 'בדיקת משטרה הושלמה', missingItem: 'אין חוסרים - התיק נסגר ללא מניעה', fullContent: 'התקבל אישור משטרת ישראל. אין מניעה ביטחונית או פלילית לשיבוץ בכלל היעדים.' } },
+                    { id: 103, start: '19.09.2026', end: 'ללא הגבלה', status: 'לא מאושר', pillClass: 'sp-red', data: { subtype: '08', title: 'רגישות לחלב ומוצריו', reason: 'מסמך חסר', missingItem: 'נדרש לצרף בדיקות רפואיות חתומות', fullContent: 'הבקשה לא אושרה בשלב זה עקב חוסר במסמכים רפואיים עדכניים.' } }
+                ]
+            },
+            {
+                code: '4000', title: 'אישורים / הצהרות', lastUpdated: '08.12.2026', open: false, filterText: '', addLabel: 'יצירת רשומה',
+                permissions: {
+                    phone: { canEdit: false, subtypes: [], actions: [] },
+                    whatsapp: { canEdit: false, subtypes: [], actions: [] },
+                    digital: { canEdit: true, subtypes: ['ZP - אישור', 'YN - הצהרה מסלול א׳', 'YQ - הצהרה מסלול ב׳'], actions: ['create', 'copy'] }
+                },
+                columns: [
+                    { key: 'subtype', label: 'תת-סוג', required: true }, { key: 'hebrew', label: 'עברית', required: true },
+                    { key: 'note', label: 'פירוט', required: false }
+                ],
+                records: [
+                    { id: 40001, start: '08.12.2026', end: 'ללא הגבלה', status: 'פעיל', pillClass: 'sp-green', data: { subtype: 'ZP', hebrew: '8', note: 'הוזן עבור משל״ק בנ״ש' } },
+                    { id: 40002, start: '01.11.2026', end: 'ללא הגבלה', status: 'פעיל', pillClass: 'sp-blue', data: { subtype: 'YN', hebrew: '8', note: 'הצהרה בתוקף' } }
+                ]
+            },
+            {
+                code: '9114', title: 'סוג מידע 9114', lastUpdated: '13.12.2026', open: false, filterText: '', addLabel: 'יצירת רשומה',
+                permissions: {
+                    phone: { canEdit: false, subtypes: [], actions: [] },
+                    whatsapp: { canEdit: false, subtypes: [], actions: [] },
+                    digital: { canEdit: true, subtypes: ['כללי'], actions: ['create', 'update'] }
+                },
+                columns: [{ key: 'subtype', label: 'תת-סוג', required: true }, { key: 'details', label: 'פירוט', required: false }],
+                records: [{ id: 91141, start: '13.12.2026', end: 'ללא הגבלה', status: 'פעיל', pillClass: 'sp-green', data: { subtype: 'כללי', details: 'פירוט שדות יושלם בשלב ב׳' } }]
+            },
+            {
+                code: '9116', title: 'סוג מידע 9116', lastUpdated: '13.12.2026', open: false, filterText: '', addLabel: 'יצירת רשומה',
+                permissions: {
+                    phone: { canEdit: false, subtypes: [], actions: [] },
+                    whatsapp: { canEdit: false, subtypes: [], actions: [] },
+                    digital: { canEdit: true, subtypes: ['כללי'], actions: ['create', 'update'] }
+                },
+                columns: [{ key: 'subtype', label: 'תת-סוג', required: true }, { key: 'details', label: 'פירוט', required: false }],
+                records: [{ id: 91161, start: '13.12.2026', end: 'ללא הגבלה', status: 'פעיל', pillClass: 'sp-green', data: { subtype: 'כללי', details: 'פירוט שדות יושלם בשלב ב׳' } }]
+            },
+            {
+                code: '9142', title: 'נתוני צפייה ובקרה', lastUpdated: '01.12.2026', open: false, filterText: '',
+                permissions: {
+                    phone: { canEdit: false, subtypes: [], actions: [] },
+                    whatsapp: { canEdit: false, subtypes: [], actions: [] },
+                    digital: { canEdit: false, subtypes: [], actions: [] }
+                },
+                columns: [{ key: 'subtype', label: 'תת-סוג', required: false }, { key: 'indicator', label: 'מדד בקרה', required: false }, { key: 'note', label: 'הערת מערכת', required: false }],
+                records: [{ id: 91421, start: '01.12.2026', end: 'ללא הגבלה', status: 'תקין', pillClass: 'sp-gray', updatedBy: 'מערכת', updatedAt: '01.12.2026 07:00', data: { subtype: 'כללי', indicator: 'תקין', note: 'מידע לצפייה בלבד' } }]
+            }
+        ];
+
+        const DEFAULT_PRESETS = [
+            { name: 'מוקד טלפוני', codes: ['0105', '9160', '9148', '9126', '4002'] },
+            { name: 'זימונים ושיבוץ', codes: ['9160', '4002', '9100'] },
+            { name: 'הכל', codes: infotypes.map(i => i.code) }
+        ];
+
+        let state = { visibleTabCodes: ['0105', '9160', '4002'], openTabCodes: ['0105', '9160', '4002'], presets: DEFAULT_PRESETS };
+
+        function loadState() {
+            try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) state = { ...state, ...JSON.parse(raw) }; } catch (e) { }
+            infotypes.forEach(it => { it.open = state.openTabCodes.includes(it.code); });
+        }
+        function saveState() {
+            state.openTabCodes = infotypes.filter(i => i.open).map(i => i.code);
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { }
+        }
+
+        let draftDrawerCodes = new Set(), editingPresetIdx = null, isEditMode = false, selectedRowId = null, activeModal = {}, isModalDirty = false, pendingAction = null, lastFitEval = null;
+
+        function getChannel() { return document.getElementById('channelSelect').value; }
+        function getPerm(it) { return it.permissions[getChannel()]; }
+        function toggleLinksDropdown(e) { e.stopPropagation(); document.getElementById('linksDropdown').classList.toggle('open'); }
+        function closeLinksDropdown() { document.getElementById('linksDropdown').classList.remove('open'); }
+
+        document.addEventListener('click', (e) => {
+            closeLinksDropdown();
+            const prof = document.getElementById('profileKpiBox');
+            if (prof && !prof.contains(e.target)) prof.classList.remove('open');
+            const sbox = document.getElementById('candSearchBox');
+            if (sbox && !sbox.contains(e.target)) document.getElementById('candSearchDD').classList.remove('open');
+        });
+
+        window.addEventListener('scroll', () => {
+            const hero = document.getElementById('heroWrapper');
+            const bar = document.getElementById('stickyCandBar');
+            if (!hero || !bar) return;
+            const triggerY = hero.offsetTop + hero.offsetHeight - 64;
+            bar.classList.toggle('show', window.scrollY > triggerY);
+        });
+
+        function updateStickyBar(cand) {
+            document.getElementById('st_name').textContent = cand.name;
+            document.getElementById('st_ma').textContent = `מ.א ${cand.ma}`;
+            document.getElementById('st_tz').textContent = `ת.ז ${cand.tz}`;
+            document.getElementById('st_profile').textContent = cand.clauses.length ? `${cand.profile} (${cand.clauses.length})` : `${cand.profile}`;
+            document.getElementById('st_dapar').textContent = cand.dapar;
+            document.getElementById('st_status').textContent = cand.status;
+            document.getElementById('st_recruitDate').textContent = cand.recruitDate;
+        }
+
+        function renderCandidateSearch() {
+            const inp = document.getElementById('candSearchInput');
+            const dd = document.getElementById('candSearchDD');
+            const q = inp.value.trim().toLowerCase();
+            const matches = CANDIDATES.filter(c => c.name.toLowerCase().includes(q) || c.tz.includes(q) || c.ma.includes(q));
+            dd.innerHTML = matches.length === 0
+                ? `<div style="padding:10px; font-size:12px; color:#94A3B8; text-align:center;">לא נמצאו מלש״בים תואמים</div>`
+                : matches.map(c => `
+            <button type="button" class="search-res-item ${c.id === activeCandidate.id ? 'active' : ''}" onclick="selectCandidate('${c.id}')">
+              <div class="search-res-name">${c.name}</div>
+              <div class="search-res-sub">ת.ז ${c.tz} · מ.א ${c.ma}</div>
+            </button>`).join('');
+            dd.classList.add('open');
+        }
+
+        function selectCandidate(id) {
+            const found = CANDIDATES.find(c => c.id === id);
+            if (!found) return;
+            activeCandidate = found;
+            document.getElementById('candSearchInput').value = '';
+            document.getElementById('candSearchDD').classList.remove('open');
+            renderHero();
+            syncCandidateTabs();
+            renderAll();
+            showToast(`נטען כרטיס מלש״ב: ${found.name}`);
+        }
+
+        function syncCandidateTabs() {
+            const maa = infotypes.find(i => i.code === 'maa');
+            if (maa) maa.scores = activeCandidate.maaScores;
+            const qual = infotypes.find(i => i.code === 'quality');
+            if (qual) {
+                qual.scores = [
+                    { label: 'דפ״ר', value: String(activeCandidate.dapar) },
+                    { label: 'סוציואקונומי', value: activeCandidate.socio },
+                    { label: 'מדד תכנוני', value: activeCandidate.planning },
+                    { label: 'מתאם קצונה', value: activeCandidate.officerFit },
+                    { label: 'שנו״ל', value: activeCandidate.years },
+                    { label: 'עברית', value: '8' }
+                ];
+                qual.opinions = [{ title: 'חוו״ד מאבחנת', text: activeCandidate.opinion }];
+            }
+        }
+
+        function renderHero() {
+            const c = activeCandidate;
+            updateStickyBar(c);
+            document.getElementById('fitModalSub').textContent = `בדיקת עמידה בתנאי סף מול נתוני המלש״ב ${c.name}`;
+
+            const clausesHtml = c.clauses.length === 0
+                ? `<div class="popover-title" style="margin-bottom:0;">ללא סעיפי ליקוי</div>`
+                : `<div class="popover-title">סעיפי ליקוי (${c.clauses.length})</div><div class="clauses-stack">${c.clauses.map((cl, i) => `<div class="clause-row"><span>סעיף ${i + 1}</span><strong>${cl}</strong></div>`).join('')}</div>`;
+
+            const profileDisplay = c.clauses.length > 0 ? `${c.profile} <small>(${c.clauses.length})</small>` : `${c.profile}`;
+
+            const indsHtml = c.indications.map(ind => `
+        <div class="ind-card" onclick="openIndicationDetail(${ind.id})">
+          <div class="ind-card-top">${ind.title}</div>
+          <div class="ind-card-bottom ${ind.cls}"><span class="ind-dot">•</span><span>${ind.status}</span></div>
+        </div>`).join('');
+
+            const maaLinkHtml = c.hasMaa
+                ? `<button type="button" class="subtle-jump-link" onclick="jumpToTab('maa')">לציוני יום המא״ה ←</button>`
+                : `<span class="subtle-jump-link disabled">אין ציוני יום המא״ה</span>`;
+
+            document.getElementById('heroWrapper').innerHTML = `
+        <div class="cand-strip">
+          <div class="cand-identity">
+            <div class="cand-avatar">
+              <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            </div>
+            <div>
+              <div class="cand-name">${c.name}</div>
+              <div class="cand-ids">
+                <span>מ.א &nbsp;${c.ma}</span>
+                <span>ת.ז &nbsp;${c.tz}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cand-kpis">
+            <div class="kpi-box profile-kpi" id="profileKpiBox" onclick="this.classList.toggle('open')">
+              <div class="kpi-lbl">פרופיל</div>
+              <div class="kpi-val"><span class="profile-trigger">${profileDisplay}</span></div>
+              <div class="profile-popover" onclick="event.stopPropagation()">
+                ${clausesHtml}
+              </div>
+            </div>
+            <div class="kpi-box"><div class="kpi-lbl">דפ״ר</div><div class="kpi-val">${c.dapar}</div></div>
+            <div class="kpi-box"><div class="kpi-lbl">סטטוס</div><div class="kpi-val">${c.status}</div></div>
+            <div class="kpi-box"><div class="kpi-lbl">סיבת הסטטוס</div><div class="kpi-val">${c.statusReason}</div></div>
+            <div class="kpi-box"><div class="kpi-lbl">טווח מועמד</div><div class="kpi-val">${c.range}</div></div>
+            <div class="kpi-box"><div class="kpi-lbl">תאריך גיוס</div><div class="kpi-val">${c.recruitDate}</div></div>
+          </div>
+        </div>
+
+        <div class="hero-details">
+          <div class="hero-4cols">
+            <div class="col-block">
+              <div class="col-heading">פרטים אישיים</div>
+              <div class="mini-grid-4">
+                <div><div class="f-lbl">תאריך לידה</div><div class="f-val">${c.birthDate}</div></div>
+                <div><div class="f-lbl">גיל</div><div class="f-val">${c.age}</div></div>
+                <div><div class="f-lbl">יישוב / סוציואקונומי</div><div class="f-val">${c.city}</div></div>
+                <div><div class="f-lbl">דת</div><div class="f-val">${c.religion}</div></div>
+                <div><div class="f-lbl">מעמד</div><div class="f-val">${c.marital}</div></div>
+                <div><div class="f-lbl">טלפון</div><div class="f-val">${c.phone}</div></div>
+                <div><div class="f-lbl">שם אב</div><div class="f-val">${c.father}</div></div>
+                <div><div class="f-lbl">שם אם</div><div class="f-val">${c.mother}</div></div>
+              </div>
+            </div>
+            <div class="col-block sep">
+              <div class="col-heading">מוצא</div>
+              <div class="mini-grid-2">
+                <div><div class="f-lbl">ארץ לידה</div><div class="f-val">${c.birthCountry}</div></div>
+                <div><div class="f-lbl">אזרחות</div><div class="f-val">${c.citizenship}</div></div>
+                <div><div class="f-lbl">תאריך עליה</div><div class="f-val">${c.aliyaDate}</div></div>
+                <div><div class="f-lbl">אזרחויות נוספות</div><div class="f-val">${c.extraCitizenship}</div></div>
+              </div>
+            </div>
+            <div class="col-block sep">
+              <div class="col-heading">פרטי גיוס</div>
+              <div class="mini-grid-1">
+                <div><div class="f-lbl">לשכה</div><div class="f-val">${c.bureau}</div></div>
+                <div><div class="f-lbl">מקום גיוס</div><div class="f-val">${c.recruitPlace}</div></div>
+              </div>
+            </div>
+            <div class="col-block sep">
+              <div class="col-heading">פרטים נוספים</div>
+              <div class="mini-grid-1">
+                <div><div class="f-lbl">מוסד לימודים</div><div class="f-val">${c.school}</div></div>
+                <div><div class="f-lbl">יעד נוכחי</div><div class="f-val">${c.currentTarget}</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Separate Indications Row -->
+          <div class="hero-ind-row">
+            <div class="ind-header-row">
+              <div class="col-heading" style="margin-bottom:0;">אינדיקציות</div>
+              <button type="button" class="subtle-jump-link" onclick="jumpToTab('9100')">לכל האינדיקציות ←</button>
+            </div>
+            <div class="ind-chips">${indsHtml}</div>
+          </div>
+
+          <!-- 3-Part Row: Medical | Quality | Opinion -->
+          <div class="hero-3part-row">
+            <div>
+              <div class="col-heading">רפואי</div>
+              <div class="mini-grid-4">
+                <div><div class="f-lbl">משקל</div><div class="f-val">${c.weight}</div></div>
+                <div><div class="f-lbl">גובה</div><div class="f-val">${c.height}</div></div>
+                <div><div class="f-lbl">קה״ס</div><div class="f-val">${c.kahas}</div></div>
+                <div><div class="f-lbl">ציון ש.ר</div><div class="f-val">${c.sr}</div></div>
+              </div>
+            </div>
+
+            <div class="col-block sep">
+              <div class="col-heading">נתוני איכות</div>
+              <div class="mini-grid-4">
+                <div><div class="f-lbl">סוציואקונומי</div><div class="f-val">${c.socio}</div></div>
+                <div><div class="f-lbl">מדד תכנוני</div><div class="f-val">${c.planning}</div></div>
+                <div><div class="f-lbl">מתאם קצונה</div><div class="f-val">${c.officerFit}</div></div>
+                <div><div class="f-lbl">שנו״ל</div><div class="f-val">${c.years}</div></div>
+              </div>
+              <div class="quality-bottom-link">
+                ${maaLinkHtml}
+              </div>
+            </div>
+
+            <div class="col-block sep">
+              <div class="col-heading">חוו״ד מאבחנת</div>
+              <p class="opinion-text">${c.opinion}</p>
+            </div>
+          </div>
+        </div>`;
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.ctrlKey && e.key === 'F1') { e.preventDefault(); setEditMode(!isEditMode); }
+            else if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
+                if (document.getElementById('recordModal').classList.contains('open') && document.getElementById('m_start')) { e.preventDefault(); saveModalEdit(); }
+            } else if (e.key === 'Escape') {
+                if (document.getElementById('discardConfirmModal').classList.contains('open')) closeDiscardModal();
+                else if (document.getElementById('recordModal').classList.contains('open')) attemptCloseRecordModal();
+                else { closeFitModal(); closeRecordsDrawer(); closeLinksDropdown(); }
+            }
+        });
+
+        function showToast(msg) {
+            const bar = document.getElementById('toastBar');
+            document.getElementById('toastText').textContent = msg;
+            bar.classList.add('show');
+            setTimeout(() => bar.classList.remove('show'), 2800);
+        }
+
+        function jumpToTab(code) {
+            if (!state.visibleTabCodes.includes(code)) state.visibleTabCodes.push(code);
+            const it = infotypes.find(i => i.code === code);
+            if (it) it.open = true;
+            saveState();
+            renderAll();
+            setTimeout(() => {
+                const el = document.getElementById(`acc_${code}`);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+        }
+
+        function toggleSort(code, key) {
+            const cur = sortState[code];
+            sortState[code] = (cur && cur.key === key) ? { key, dir: cur.dir === 'asc' ? 'desc' : 'asc' } : { key, dir: 'asc' };
+            renderAll();
+        }
+
+        function getSortValue(rec, key) {
+            if (key === 'start') return rec.start || '';
+            if (key === 'end') return rec.end || '';
+            if (key === 'status') return rec.status || '';
+            if (key === 'updatedBy') return rec.updatedBy || '';
+            if (key === 'updatedAt') return rec.updatedAt || '';
+            return (rec.data && rec.data[key]) ? String(rec.data[key]) : '';
+        }
+
+        function compareValues(aVal, bVal, dir) {
+            const parseDate = (s) => {
+                const m = String(s).match(/^(\d{2})\.(\d{2})\.(\d{4})/);
+                return m ? new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1])).getTime() : null;
+            };
+            const dA = parseDate(aVal), dB = parseDate(bVal);
+            const res = (dA !== null && dB !== null) ? (dA - dB) : String(aVal).localeCompare(String(bVal), 'he', { numeric: true });
+            return dir === 'asc' ? res : -res;
+        }
+
+        function onChannelChange() { renderAll(); }
+        function setEditMode(val) {
+            const modalOpen = document.getElementById('recordModal').classList.contains('open');
+            if (!val && isEditMode && modalOpen && isModalDirty) {
+                document.getElementById('modeSwitch').checked = true;
+                pendingAction = 'toView';
+                document.getElementById('discardConfirmModal').classList.add('open');
+                return;
+            }
+            applyEditMode(val);
+        }
+
+        function applyEditMode(val) {
+            isEditMode = val;
+            document.body.classList.toggle('is-editing', val);
+            document.getElementById('modeSwitch').checked = val;
+            document.getElementById('lblView').classList.toggle('on', !val);
+            document.getElementById('lblEdit').classList.toggle('on', val);
+
+            const modalOpen = document.getElementById('recordModal').classList.contains('open');
+            if (!val && modalOpen) {
+                if (activeModal.mode === 'create' || activeModal.mode === 'move' || activeModal.mode === 'delete') {
+                    isModalDirty = false;
+                    document.getElementById('recordModal').classList.remove('open');
+                } else if (activeModal.code && activeModal.recId && activeModal.code !== '9100') {
+                    openRecordModal(activeModal.code, activeModal.recId, false);
+                }
+            }
+            renderAll();
+        }
+
+        function toggleAll(openState) { infotypes.forEach(it => { if (state.visibleTabCodes.includes(it.code)) it.open = openState; }); saveState(); renderAll(); }
+        function toggleOne(code) {
+            const it = infotypes.find(i => i.code === code);
+            it.open = !it.open;
+            saveState();
+
+            const card = document.getElementById(`acc_${code}`);
+            const body = card.querySelector('.acc-body');
+
+            if (it.open) {
+                card.classList.add('open');
+                // חישוב גובה התוכן הפנימי הדינמי של הטבלה
+                body.style.maxHeight = body.scrollHeight + 32 + "px";
+            } else {
+                body.style.maxHeight = "0px";
+                card.classList.remove('open');
+            }
+        } function toggleLatestJobs(code) {
+            const it = infotypes.find(i => i.code === code);
+            it.onlyLatestJobs = !it.onlyLatestJobs;
+            renderAll();
+            showToast(it.onlyLatestJobs ? 'מוצגות משרות עדכניות בלבד' : 'מוצגת כלל היסטוריית המשרות');
+        }
+        function updateFilter(code, val) {
+            const it = infotypes.find(i => i.code === code); it.filterText = val; renderAll();
+            setTimeout(() => { const inp = document.getElementById(`flt_${code}`); if (inp) { inp.focus(); inp.setSelectionRange(val.length, val.length); } }, 0);
+        }
+
+        /* Drawer */
+        function openRecordsDrawer() {
+            draftDrawerCodes = new Set(state.visibleTabCodes); editingPresetIdx = null;
+            document.getElementById('drawerSearchInput').value = ''; document.getElementById('newPresetName').value = '';
+            updatePresetFormUI(); renderPresets(); renderDrawerList();
+            document.getElementById('drawerBackdrop').classList.add('open');
+        }
+        function closeRecordsDrawer() { document.getElementById('drawerBackdrop').classList.remove('open'); }
+        function updatePresetFormUI() {
+            document.getElementById('presetCountLbl').textContent = state.presets.length;
+            document.getElementById('savePresetBtn').textContent = editingPresetIdx !== null ? 'עדכן קבוצה' : 'שמור קבוצה';
+            document.getElementById('cancelPresetEditBtn').style.display = editingPresetIdx !== null ? 'inline-flex' : 'none';
+        }
+        function renderPresets() {
+            const c = document.getElementById('presetList');
+            c.innerHTML = state.presets.length === 0 ? `<div style="font-size:12px; color:#94A3B8; margin-bottom:6px;">אין קבוצות שמורות.</div>` :
+                state.presets.map((p, idx) => `
+          <div class="preset-item-row ${editingPresetIdx === idx ? 'editing' : ''}">
+            <button type="button" class="preset-name-btn" onclick="applyPreset(${idx})"><span>${p.name} </span><span class="preset-count">(${p.codes.length})</span></button>
+            <div class="preset-actions">
+              <button type="button" class="icon-only-btn" style="width:24px;height:24px;" onclick="startEditPreset(${idx})" data-tip="עריכה">${ICONS.edit}</button>
+              <button type="button" class="icon-only-btn del" style="width:24px;height:24px;" onclick="deletePreset(${idx})" data-tip="מחיקה">${ICONS.trash}</button>
+            </div>
+          </div>`).join('');
+            document.getElementById('presetCountLbl').textContent = state.presets.length;
+        }
+        function applyPreset(idx) { draftDrawerCodes = new Set(state.presets[idx].codes); renderDrawerList(); }
+        function startEditPreset(idx) { editingPresetIdx = idx; draftDrawerCodes = new Set(state.presets[idx].codes); document.getElementById('newPresetName').value = state.presets[idx].name; updatePresetFormUI(); renderPresets(); renderDrawerList(); }
+        function cancelPresetEdit() { editingPresetIdx = null; document.getElementById('newPresetName').value = ''; updatePresetFormUI(); renderPresets(); }
+        function saveOrUpdatePreset() {
+            const inp = document.getElementById('newPresetName'), name = inp.value.trim();
+            if (!name) return showToast('יש להזין שם לקבוצה');
+            if (draftDrawerCodes.size === 0) return showToast('יש לבחור לפחות לשונית אחת');
+            if (editingPresetIdx !== null) { state.presets[editingPresetIdx] = { name, codes: Array.from(draftDrawerCodes) }; editingPresetIdx = null; showToast(`הקבוצה "${name}" עודכנה`); }
+            else { if (state.presets.length >= 10) return showToast('עד 10 קבוצות מועדפות'); state.presets.push({ name, codes: Array.from(draftDrawerCodes) }); showToast(`הקבוצה "${name}" נשמרה`); }
+            inp.value = ''; saveState(); updatePresetFormUI(); renderPresets();
+        }
+        function deletePreset(idx) { const n = state.presets[idx].name; state.presets.splice(idx, 1); if (editingPresetIdx === idx) cancelPresetEdit(); saveState(); renderPresets(); showToast(`הקבוצה "${n}" נמחקה`); }
+        function setAllDrawerChecks(checked) { draftDrawerCodes = checked ? new Set(infotypes.map(i => i.code)) : new Set(); renderDrawerList(); }
+        function toggleDrawerCode(code) { if (draftDrawerCodes.has(code)) draftDrawerCodes.delete(code); else draftDrawerCodes.add(code); }
+        function renderDrawerList() {
+            const q = document.getElementById('drawerSearchInput').value.trim().toLowerCase();
+            document.getElementById('drawerCheckList').innerHTML = infotypes
+                .filter(it => it.title.toLowerCase().includes(q) || it.code.includes(q))
+                .map(it => `
+          <label class="drawer-check-item">
+            <div class="drawer-check-left"><input type="checkbox" ${draftDrawerCodes.has(it.code) ? 'checked' : ''} onchange="toggleDrawerCode('${it.code}')" /><span>${it.title}</span></div>
+            <span class="drawer-code">${/^\d+$/.test(it.code) ? it.code : ''}</span>
+          </label>`).join('');
+        }
+        function applyDrawerSelection() { state.visibleTabCodes = Array.from(draftDrawerCodes); saveState(); closeRecordsDrawer(); renderAll(); showToast(`מוצגות ${state.visibleTabCodes.length} לשוניות`); }
+        function resetAllSelectedRecords() { draftDrawerCodes = new Set(); state.visibleTabCodes = []; saveState(); renderDrawerList(); renderAll(); showToast('הבחירה אופסה'); }
+
+        function handleRowClick(code, recId) {
+            selectedRowId = recId;
+            document.querySelectorAll('tbody tr').forEach(tr => tr.classList.remove('selected'));
+            const row = document.getElementById(`row_${recId}`); if (row) row.classList.add('selected');
+            if (code === '9100') openIndicationDetail(recId); else openRecordModal(code, recId, false);
+        }
+
+        function cancelRecord(code, recId) {
+            const it = infotypes.find(i => i.code === code), rec = it.records.find(r => r.id === recId);
+            if (!rec) return;
+            rec.status = 'מבוטל'; rec.pillClass = 'sp-red'; rec.updatedBy = 'אלה דלל'; rec.updatedAt = '21.12.2026 12:00';
+            renderAll(); showToast('הרשומה בוטלה בהצלחה');
+        }
+
+        function renderAll() {
+            const list = document.getElementById('accordionList');
+            list.innerHTML = '';
+            const visibleTabs = infotypes.filter(it => state.visibleTabCodes.includes(it.code));
+
+            if (visibleTabs.length === 0) {
+                list.innerHTML = `<div class="empty-tabs-state"><h4>לא נבחרו לשוניות להצגה</h4><p>לחץ על ״תצוגת רשומות״ כדי לבחור לשוניות או להפעיל קבוצה מועדפת</p><button type="button" class="btn-blue" onclick="openRecordsDrawer()">בחירת לשוניות</button></div>`;
+                return;
+            }
+
+            visibleTabs.forEach(it => {
+                const perm = getPerm(it);
+                const allowEditHere = isEditMode && perm.canEdit;
+                const theme = TAB_COLORS[it.code] || { color: '#002A99' };
+                const card = document.createElement('div');
+                card.id = `acc_${it.code}`;
+                card.className = `acc-card ${it.open ? 'open' : ''} ${allowEditHere ? 'can-edit' : ''}`;
+                card.style.setProperty('--acc-color', theme.color);
+
+                const isNumericCode = /^\d+$/.test(it.code);
+                const lockBadge = (!perm.canEdit && isNumericCode) ? `<span data-tip="צפייה בלבד בערוץ זה" style="display:inline-flex; align-items:center;">${ICONS.lock}</span>` : '';
+                const leftCodeBlock = isNumericCode
+                    ? `<div class="acc-code-block">${lockBadge}<span>${it.code}</span></div>`
+                    : '';
+
+                if (it.type === 'scores' || it.type === 'quality') {
+                    const scoresHtml = it.scores.length === 0
+                        ? `<div style="padding:12px; text-align:center; color:#94A3B8; font-size:12px;">אין ציוני יום המא״ה עבור מלש״ב זה</div>`
+                        : `<div class="scores-grid">${it.scores.map(s => `<div class="score-card"><div class="score-card-top">${s.label}</div><div class="score-card-bottom">${s.value}</div></div>`).join('')}</div>`;
+                    const opinionsHtml = it.type === 'quality' ? `<div class="opinions-list">${it.opinions.map(o => `<div class="opinion-item"><div class="opinion-item-title">${o.title}</div><div class="opinion-item-text">${o.text}</div></div>`).join('')}</div>` : '';
+                    card.innerHTML = `
+            <div class="acc-header" onclick="toggleOne('${it.code}')">
+              <div class="acc-right-part">
+                ${ICONS.chevron}
+                <span class="acc-title">${it.title}</span>
+              </div>
+              <div class="acc-left-part"></div>
+            </div>
+            <div class="acc-body">${scoresHtml}${opinionsHtml}</div>`;
+                    list.appendChild(card);
+                    return;
+                }
+
+                let rows = [...it.records];
+                if (it.code === '4002' && it.onlyLatestJobs) rows = rows.filter(r => r.isLatest);
+                const q = (it.filterText || '').trim().toLowerCase();
+                if (q) rows = rows.filter(r => r.status.toLowerCase().includes(q) || Object.values(r.data).some(v => String(v).toLowerCase().includes(q)));
+
+                const curSort = sortState[it.code];
+                if (curSort) rows.sort((a, b) => compareValues(getSortValue(a, curSort.key), getSortValue(b, curSort.key), curSort.dir));
+                else if (it.code === '4002') {
+                    rows.sort((a, b) => {
+                        const [d1, m1, y1] = a.start.split('.').map(Number), [d2, m2, y2] = b.start.split('.').map(Number);
+                        return new Date(y1, m1 - 1, d1) - new Date(y2, m2 - 1, d2);
+                    });
+                }
+
+                const showAudit = AUDIT_CODES.includes(it.code);
+                const sortTh = (key, label) => {
+                    const active = curSort && curSort.key === key;
+                    const arrow = active ? (curSort.dir === 'asc' ? '▲' : '▼') : '⇅';
+                    return `<th class="sortable ${active ? 'active' : ''}" onclick="toggleSort('${it.code}', '${key}')">${label}<span class="sort-arrow">${arrow}</span></th>`;
+                };
+
+                const rowsHtml = rows.length === 0
+                    ? `<tr><td colspan="${it.columns.length + 4 + (showAudit ? 2 : 0)}" style="padding:20px; color:#94A3B8; text-align:center;">לא נמצאו רשומות תואמות</td></tr>`
+                    : rows.map(rec => {
+                        const rowCanEdit = perm.canEdit || (it.code === '9160' && rec.data.subtype === '02');
+                        let actionBtns = '';
+                        if (isEditMode && rowCanEdit) {
+                            if (perm.actions.includes('update')) actionBtns += `<button type="button" class="icon-only-btn" onclick="openRecordModal('${it.code}', ${rec.id}, true)" data-tip="עריכה">${ICONS.edit}</button>`;
+                            if (perm.actions.includes('move')) actionBtns += `<button type="button" class="icon-only-btn" onclick="openMoveModal('${it.code}', ${rec.id})" data-tip="הזזה">${ICONS.move}</button>`;
+                            if (perm.actions.includes('copy')) actionBtns += `<button type="button" class="icon-only-btn" onclick="duplicateRecord('${it.code}', ${rec.id})" data-tip="שכפול">${ICONS.copy}</button>`;
+                            if (perm.actions.includes('cancel')) actionBtns += `<button type="button" class="icon-only-btn del" onclick="cancelRecord('${it.code}', ${rec.id})" data-tip="ביטול">${ICONS.cancel}</button>`;
+                            if (perm.actions.includes('delete') && it.code !== '4002') actionBtns += `<button type="button" class="icon-only-btn del" onclick="confirmDelete('${it.code}', ${rec.id})" data-tip="מחיקה">${ICONS.trash}</button>`;
+                        }
+                        return `
+                <tr id="row_${rec.id}" class="${selectedRowId === rec.id ? 'selected' : ''}" onclick="handleRowClick('${it.code}', ${rec.id})">
+                  <td>${rec.start}</td>
+                  <td>${rec.end}</td>
+                  ${it.columns.map(c => `<td>${rec.data[c.key] || '-'}</td>`).join('')}
+                  <td><span class="status-pill ${rec.pillClass}">${rec.status}</span></td>
+                  ${showAudit ? `<td>${rec.updatedBy || 'אלה דלל'}</td><td>${rec.updatedAt || it.lastUpdated}</td>` : ''}
+                  <td class="actions-col" onclick="event.stopPropagation()">${allowEditHere ? `<div class="row-actions">${actionBtns}</div>` : ''}</td>
+                </tr>`;
+                    }).join('');
+
+                const extraTools = it.code === '4002'
+                    ? `<button type="button" class="filter-icon-btn ${it.onlyLatestJobs ? 'active' : ''}" onclick="toggleLatestJobs('4002')" data-tip="${it.onlyLatestJobs ? 'פעיל: משרות עדכניות בלבד (לחץ להצגת היסטוריה)' : 'כבוי: מוצגת היסטוריה (לחץ לעדכניות בלבד)'}">${ICONS.calClock}<span class="active-badge-dot"></span></button>`
+                    : '';
+                const canShowAdd = allowEditHere && perm.actions.includes('create');
+                const addBtnHtml = perm.actions.includes('create') ? `<button type="button" class="icon-only-btn primary ${canShowAdd ? '' : 'is-hidden'}" onclick="openAddWizard('${it.code}')" data-tip="${it.addLabel || 'יצירת רשומה'}">${ICONS.plus}</button>` : `<span style="width:28px;height:28px;display:inline-block;"></span>`;
+
+                card.innerHTML = `
+          <div class="acc-header" onclick="toggleOne('${it.code}')">
+            <div class="acc-right-part">
+              ${ICONS.chevron}
+              <span class="acc-title">${it.title}</span>
+            </div>
+            <div class="acc-left-part">
+              ${leftCodeBlock}
+            </div>
+          </div>
+          <div class="acc-body">
+            <div class="table-top-bar">
+              <div class="table-tools-right">
+                <div class="search-box">${ICONS.search}<input type="text" id="flt_${it.code}" class="table-filter-input" placeholder="חיפוש" value="${it.filterText || ''}" oninput="updateFilter('${it.code}', this.value)" /></div>
+                ${extraTools}
+              </div>
+              ${addBtnHtml}
+            </div>
+            <div class="inner-table-wrap"><div class="table-scroll">
+              <table>
+                <thead><tr>
+                  ${sortTh('start', 'ת. התחלה')}
+                  ${sortTh('end', 'ת. סיום')}
+                  ${it.columns.map(c => sortTh(c.key, c.label)).join('')}
+                  ${sortTh('status', 'סטטוס')}
+                  ${showAudit ? sortTh('updatedBy', 'שונה ע״י') + sortTh('updatedAt', 'תאריך עריכה') : ''}
+                  <th class="actions-col">${allowEditHere ? 'פעולות' : ''}</th>
+                </tr></thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div></div>
+          </div>`;
+                list.appendChild(card);
+            });
+        }
+
+        function markModalDirty() { isModalDirty = true; }
+        function attemptCloseRecordModal() { if (isModalDirty) { pendingAction = 'close'; document.getElementById('discardConfirmModal').classList.add('open'); return; } isModalDirty = false; document.getElementById('recordModal').classList.remove('open'); }
+        function closeDiscardModal() { pendingAction = null; document.getElementById('discardConfirmModal').classList.remove('open'); }
+        function confirmDiscardAction() { const a = pendingAction; isModalDirty = false; closeDiscardModal(); if (a === 'toView') applyEditMode(false); else document.getElementById('recordModal').classList.remove('open'); }
+        function saveAndContinueAction() { const a = pendingAction; closeDiscardModal(); if (document.getElementById('m_start')) { saveModalEdit(); if (isModalDirty) return; } if (a === 'toView') applyEditMode(false); }
+
+        function openIndicationDetail(recId) {
+            const rec = infotypes.find(i => i.code === '9100').records.find(r => r.id === recId); if (!rec) return;
+            activeModal = { code: '9100', recId, mode: 'view' }; isModalDirty = false;
+            document.getElementById('modalDynamicBody').innerHTML = `
+        <div class="modal-top-header"><div><h3 style="font-size:17px;font-weight:700;margin-bottom:2px;">${rec.data.title}</h3><p style="font-size:12px;color:var(--text-muted);">תוקף: ${rec.start} עד ${rec.end}</p></div><button type="button" class="modal-close-icon" onclick="attemptCloseRecordModal()" data-tip="סגירה">${ICONS.close}</button></div>
+        <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;"><div style="font-size:11.5px;font-weight:700;color:#64748B;margin-bottom:4px;">פירוט:</div><div style="font-size:13.5px;line-height:1.6;">${rec.data.fullContent || rec.data.reason}</div></div>
+        <div style="background:var(--pill-yellow-bg);color:var(--text-main);border-radius:12px;padding:11px 14px;font-size:12.5px;"><strong>חוסרים להשלמה:</strong> ${rec.data.missingItem || 'אין חוסרים'}</div>`;
+            document.getElementById('recordModal').classList.add('open');
+        }
+
+        function openRecordModal(code, recId, editable = false) {
+            const it = infotypes.find(i => i.code === code), rec = it.records.find(r => r.id === recId); if (!rec) return;
+            activeModal = { code, recId, mode: editable ? 'edit' : 'view' }; isModalDirty = false;
+            const perm = getPerm(it), allowActions = isEditMode && (perm.canEdit || (it.code === '9160' && rec.data.subtype === '02'));
+            let topIcons = '';
+            if (allowActions) {
+                if (perm.actions.includes('update') && !editable) topIcons += `<button type="button" class="icon-only-btn" onclick="openRecordModal('${code}', ${recId}, true)" data-tip="עריכה">${ICONS.edit}</button>`;
+                if (perm.actions.includes('move')) topIcons += `<button type="button" class="icon-only-btn" onclick="openMoveModal('${code}', ${recId})" data-tip="הזזה">${ICONS.move}</button>`;
+                if (perm.actions.includes('copy')) topIcons += `<button type="button" class="icon-only-btn" onclick="duplicateRecord('${code}', ${recId}); isModalDirty=false; document.getElementById('recordModal').classList.remove('open');" data-tip="שכפול">${ICONS.copy}</button>`;
+                if (perm.actions.includes('delete') && code !== '4002') topIcons += `<button type="button" class="icon-only-btn del" onclick="confirmDelete('${code}', ${recId})" data-tip="מחיקה">${ICONS.trash}</button>`;
+            }
+            document.getElementById('modalDynamicBody').innerHTML = `
+        <div class="modal-top-header">
+          <div><h3 style="font-size:17px;font-weight:700;margin-bottom:2px;">${it.title} — ${editable ? 'עריכת רשומה' : 'פרטי רשומה'}</h3><p style="font-size:12px;color:var(--text-muted);">תוקף: ${rec.start} עד ${rec.end}</p></div>
+          <div class="modal-top-actions">${topIcons}<button type="button" class="modal-close-icon" onclick="attemptCloseRecordModal()" data-tip="סגירה">${ICONS.close}</button></div>
+        </div>
+        <div class="val-error-box" id="editErrBox"></div>
+        <div class="fields-grid">
+          <div class="fg"><label>ת. התחלה${editable ? '<span class="req">*</span>' : ''}</label><input type="text" id="m_start" value="${rec.start}" ${!editable ? 'disabled' : ''} oninput="markModalDirty()" /></div>
+          <div class="fg"><label>ת. סיום${editable ? '<span class="req">*</span>' : ''}</label><input type="text" id="m_end" value="${rec.end}" ${!editable ? 'disabled' : ''} oninput="markModalDirty()" /></div>
+          <div class="fg"><label>סטטוס${editable ? '<span class="req">*</span>' : ''}</label><input type="text" id="m_status" value="${rec.status}" ${!editable ? 'disabled' : ''} oninput="markModalDirty()" /></div>
+          ${it.columns.map(c => `<div class="fg"><label>${c.label}${editable && c.required ? '<span class="req">*</span>' : ''}</label><input type="text" id="m_${c.key}" value="${rec.data[c.key] || ''}" ${!editable || c.key === 'subtype' ? 'disabled' : ''} oninput="markModalDirty()" /></div>`).join('')}
+        </div>
+        <div class="modal-footer-left">${editable ? `<button type="button" class="btn-blue" onclick="saveModalEdit()" data-tip="Ctrl + S">שמירת שינויים</button>` : ''}</div>`;
+            document.getElementById('recordModal').classList.add('open');
+        }
+
+        function saveModalEdit() {
+            const it = infotypes.find(i => i.code === activeModal.code), rec = it.records.find(r => r.id === activeModal.recId), errBox = document.getElementById('editErrBox');
+            const s = document.getElementById('m_start').value.trim(), e = document.getElementById('m_end').value.trim(), st = document.getElementById('m_status').value.trim();
+            if (!s || !e || !st) { errBox.style.display = 'block'; errBox.textContent = 'יש למלא את כל שדות החובה (*).'; return; }
+            for (const c of it.columns) { if (c.key !== 'subtype' && c.required && !document.getElementById(`m_${c.key}`).value.trim()) { errBox.style.display = 'block'; errBox.textContent = `השדה "${c.label}" הוא חובה (*).`; return; } }
+            errBox.style.display = 'none'; rec.start = s; rec.end = e; rec.status = st; rec.updatedBy = 'אלה דלל'; rec.updatedAt = '21.12.2026 12:00';
+            it.columns.forEach(c => { if (c.key !== 'subtype') rec.data[c.key] = document.getElementById(`m_${c.key}`).value.trim(); });
+            isModalDirty = false; renderAll(); showToast('הרשומה נשמרה בהצלחה');
+        }
+
+        function openMoveModal(code, recId) {
+            const rec = infotypes.find(i => i.code === code).records.find(r => r.id === recId); activeModal = { code, recId, mode: 'move' }; isModalDirty = false;
+            document.getElementById('modalDynamicBody').innerHTML = `
+        <div class="modal-top-header"><div><h3 style="font-size:17px;font-weight:700;">הזזת זימון</h3><p style="font-size:12px;color:var(--text-muted);">${rec.data.eventType} (${rec.data.dateTime})</p></div><button type="button" class="modal-close-icon" onclick="attemptCloseRecordModal()" data-tip="סגירה">${ICONS.close}</button></div>
+        <div class="val-error-box" id="moveErrBox"></div>
+        <div class="fields-grid">
+          <div class="fg"><label>תאריך ושעת זימון חדשים<span class="req">*</span></label><input type="text" id="mv_dateTime" placeholder="28.12.2026 08:00" oninput="markModalDirty()" /></div>
+          <div class="fg"><label>סיבת הזזה / סטטוס<span class="req">*</span></label><input type="text" id="mv_reason" placeholder="בקשת מלש״ב" oninput="markModalDirty()" /></div>
+        </div>
+        <div class="modal-footer-left"><button type="button" class="btn-blue" onclick="executeMove()">שמירה</button></div>`;
+            document.getElementById('recordModal').classList.add('open');
+        }
+
+        function executeMove() {
+            const dt = document.getElementById('mv_dateTime').value.trim(), rsn = document.getElementById('mv_reason').value.trim();
+            if (!dt || !rsn) { const err = document.getElementById('moveErrBox'); err.style.display = 'block'; err.textContent = 'יש למלא תאריך ושעה וסיבת הזזה.'; return; }
+            const rec = infotypes.find(i => i.code === activeModal.code).records.find(r => r.id === activeModal.recId);
+            rec.data.dateTime = dt; rec.data.statusReason = rsn; rec.start = dt.split(' ')[0]; rec.end = dt.split(' ')[0]; rec.status = 'הוזז מועד'; rec.pillClass = 'sp-yellow';
+            isModalDirty = false; document.getElementById('recordModal').classList.remove('open'); renderAll(); showToast('הזימון הוזז בהצלחה');
+        }
+
+        function duplicateRecord(code, recId) {
+            const it = infotypes.find(i => i.code === code), rec = it.records.find(r => r.id === recId);
+            it.records.unshift({ id: Date.now(), start: '21.12.2026', end: 'ללא הגבלה', status: 'פעיל (משוכפל)', pillClass: 'sp-blue', data: { ...rec.data } });
+            renderAll(); showToast('הרשומה שוכפלה בהצלחה');
+        }
+
+        function confirmDelete(code, recId) {
+            const it = infotypes.find(i => i.code === code); activeModal = { code, recId, mode: 'delete' }; isModalDirty = false;
+            document.getElementById('modalDynamicBody').innerHTML = `
+        <div class="modal-top-header"><div><h3 style="font-size:17px;font-weight:700;">אישור מחיקת רשומה</h3></div><button type="button" class="modal-close-icon" onclick="attemptCloseRecordModal()" data-tip="סגירה">${ICONS.close}</button></div>
+        <div style="text-align:center;padding:16px 12px;"><div style="margin-bottom:8px;">${ICONS.alert}</div><p>האם למחוק רשומה זו מתוך <strong>${it.title}</strong>?</p></div>
+        <div class="modal-footer-left"><button type="button" class="btn-soft" onclick="attemptCloseRecordModal()">ביטול</button><button type="button" class="btn-blue" style="background:#DC2626;" onclick="executeDelete()">אישור ומחיקה</button></div>`;
+            document.getElementById('recordModal').classList.add('open');
+        }
+
+        function executeDelete() { const it = infotypes.find(i => i.code === activeModal.code); it.records = it.records.filter(r => r.id !== activeModal.recId); isModalDirty = false; document.getElementById('recordModal').classList.remove('open'); renderAll(); showToast('הרשומה נמחקה'); }
+
+        function openAddWizard(code) {
+            const it = infotypes.find(i => i.code === code), perm = getPerm(it); activeModal = { code, mode: 'create' }; isModalDirty = false;
+            const subtypeOpts = perm.subtypes.map(s => `<option value="${s.split(' ')[0]}">${s}</option>`).join('');
+            const dyn = it.columns.filter(c => c.key !== 'subtype').map(c => `<div class="fg"><label>${c.label}${c.required ? '<span class="req">*</span>' : ''}</label><input type="text" id="f_${c.key}" placeholder="הזן ${c.label}..." oninput="markModalDirty()" /></div>`).join('');
+            document.getElementById('modalDynamicBody').innerHTML = `
+        <div class="modal-top-header"><div><h3 style="font-size:17px;font-weight:700;">יצירת רשומה — ${it.title}</h3></div><button type="button" class="modal-close-icon" onclick="attemptCloseRecordModal()" data-tip="סגירה">${ICONS.close}</button></div>
+        <div class="val-error-box" id="wizardErrBox"></div>
+        <div class="fields-grid">
+          <div class="fg"><label>תת-סוג<span class="req">*</span></label><select id="f_subtype" onchange="markModalDirty()">${subtypeOpts}</select></div>
+          <div class="fg"><label>תאריך התחלה<span class="req">*</span></label><input type="text" id="f_start" value="21.12.2026" oninput="markModalDirty()" /></div>
+          ${dyn}
+        </div>
+        <div class="modal-footer-left"><button type="button" class="btn-blue" onclick="validateAndSaveWizard('${code}')">שמירה</button></div>`;
+            document.getElementById('recordModal').classList.add('open');
+        }
+
+        function validateAndSaveWizard(code) {
+            const it = infotypes.find(i => i.code === code), errBox = document.getElementById('wizardErrBox');
+            const start = document.getElementById('f_start').value.trim();
+            if (!start) { errBox.style.display = 'block'; errBox.textContent = 'יש למלא תאריך התחלה (*).'; return; }
+            const newData = { subtype: document.getElementById('f_subtype').value };
+            for (const c of it.columns.filter(col => col.key !== 'subtype')) {
+                const v = document.getElementById(`f_${c.key}`).value.trim();
+                if (c.required && !v) { errBox.style.display = 'block'; errBox.textContent = `השדה "${c.label}" הוא חובה (*).`; return; }
+                newData[c.key] = v || '-';
+            }
+            it.records.unshift({ id: Date.now(), isLatest: true, start, end: 'ללא הגבלה', status: 'פעיל', pillClass: 'sp-green', updatedBy: 'אלה דלל', updatedAt: '21.12.2026 12:00', data: newData });
+            isModalDirty = false; document.getElementById('recordModal').classList.remove('open'); renderAll(); showToast('הרשומה נשמרה בהצלחה');
+        }
+
+        function openFitModal() { document.getElementById('fitResult').className = 'fit-box'; document.getElementById('saveFitBtn').style.display = 'none'; document.getElementById('fitModal').classList.add('open'); }
+        function closeFitModal() { document.getElementById('fitModal').classList.remove('open'); }
+        function evaluateFit() {
+            const t = document.getElementById('targetSelect').value, box = document.getElementById('fitResult'), btn = document.getElementById('saveFitBtn');
+            const c = activeCandidate;
+            if (t === 'golani') {
+                if (c.profile >= 82) { box.className = 'fit-box pass'; box.innerHTML = `<strong>מתאים לתפקיד: לוחם גולני (27393850)</strong><br>• פרופיל ${c.profile} עומד בסף הלחימה`; lastFitEval = { jobName: 'לוחם גולני (27393850)', ceiling: 'לחימה', reason: 'עבר הרצת התאמה' }; btn.style.display = 'inline-flex'; }
+                else { box.className = 'fit-box fail'; box.innerHTML = `<strong>לא מתאים לתפקיד: לוחם גולני (27393850)</strong><br>• פרופיל ${c.profile} (נדרש 82+)`; lastFitEval = null; btn.style.display = 'none'; }
+            } else if (t === 'mamram') {
+                if (c.dapar >= 70) { box.className = 'fit-box pass'; box.innerHTML = `<strong>מתאים לתפקיד: תכניתן / בסמ״ח (27393910)</strong><br>• דפ״ר ${c.dapar} עומד בסף`; lastFitEval = { jobName: 'תכניתן / בסמ״ח (27393910)', ceiling: 'טכנולוגיה', reason: 'עבר הרצת התאמה' }; btn.style.display = 'inline-flex'; }
+                else { box.className = 'fit-box fail'; box.innerHTML = `<strong>לא מתאים לתפקיד: תכניתן / בסמ״ח (27393910)</strong><br>• דפ״ר ${c.dapar} (נדרש 70+)`; lastFitEval = null; btn.style.display = 'none'; }
+            } else {
+                box.className = 'fit-box pass'; box.innerHTML = '<strong>מתאים לתפקיד: קצונה ייעודית - לוגיסטיקה (27393990)</strong>'; lastFitEval = { jobName: 'קצונה ייעודית - לוגיסטיקה (27393990)', ceiling: 'קצונה', reason: 'עבר הרצת התאמה' }; btn.style.display = 'inline-flex';
+            }
+        }
+        function saveFitResult() {
+            if (!lastFitEval) return;
+            const it = infotypes.find(i => i.code === '4002');
+            it.records.unshift({ id: Date.now(), isLatest: true, start: '21.12.2026', end: 'ללא הגבלה', status: 'מיועד לשיבוץ', pillClass: 'sp-green', updatedBy: 'אלה דלל', updatedAt: '21.12.2026 12:00', data: { jobName: lastFitEval.jobName, statusReason: lastFitEval.reason, ceiling: lastFitEval.ceiling, season: 'אוגוסט 27', closeReason: '-', notes: 'הוזן לאחר אישור התאמה' } });
+            if (!state.visibleTabCodes.includes('4002')) state.visibleTabCodes.push('4002');
+            it.open = true; saveState(); closeFitModal(); showToast('המשרה אושרה ונוספה'); renderAll();
+        }
+
+        loadState();
+        syncCandidateTabs();
+        renderHero();
+        renderAll();
+    </script>
+</body>
+
+</html>
