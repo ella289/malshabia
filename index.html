@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>מלשבייה - פרטי מלש״ב</title>
+    <title>מלשבייה</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700;800&display=swap"
@@ -1722,6 +1722,232 @@
             /* מונע עיוות או חיתוך */
             display: block;
         }
+
+        /* רקע שחור חצי-שקוף */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            z-index: 140;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .drawer-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* מגירה שנפתחת משמאל */
+        .benefit-modal-card {
+            max-width: 410px;
+            padding: 18px 22px 20px;
+            border-radius: 14px;
+        }
+
+        .bm-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .bm-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bm-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .bm-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #F1F5F9;
+            font-size: 11px;
+        }
+
+        .bm-chip {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .bm-req {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            direction: ltr;
+            color: var(--text-muted);
+        }
+
+        .bm-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .bm-item {
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 8px 11px;
+        }
+
+        .bm-item.highlight {
+            background: var(--primary-light);
+            border-color: #C2D1F7;
+        }
+
+        .bm-item.full {
+            grid-column: 1 / -1;
+        }
+
+        .bm-label {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .bm-item.highlight .bm-label {
+            color: var(--primary);
+            opacity: 0.85;
+        }
+
+        .bm-value {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* עיצוב צ'קבוקס מקצועי לקריאה בלבד בתוך הפופאפ */
+        .bm-checkbox-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .bm-checkbox-box {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            border: 1.5px solid #CBD5E1;
+            background: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .bm-checkbox-box.checked {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .bm-checkbox-box svg {
+            width: 11px;
+            height: 11px;
+            stroke: currentColor;
+            stroke-width: 3;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .bm-checkbox-text {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .bm-item.highlight .bm-value {
+            color: var(--primary);
+            font-size: 14.5px;
+            font-weight: 800;
+        }
+
+        .drawer.open {
+            transform: translateX(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            color: #002A99;
+            opacity: 0.85;
+            margin-bottom: 2px;
+        }
+
+        .drawer-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #002A99;
+        }
+
+        .drawer-close {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid #C2D1F7;
+            background: #FFFFFF;
+            color: #002A99;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .drawer-close:hover {
+            background: #002A99;
+            color: #FFFFFF;
+        }
+
+        .drawer-section-title {
+            font-size: 12px;
+            font-weight: 800;
+            color: #002A99;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .drawer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .drawer-field {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 9px 11px;
+        }
+
+        .drawer-field-label {
+            font-size: 11px;
+            color: #64748B;
+            margin-bottom: 3px;
+        }
+
+        .drawer-field-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1E293B;
+        }
     </style>
 </head>
 
@@ -2017,6 +2243,32 @@
         <span id="toastText">הפעולה בוצעה בהצלחה</span>
     </div>
 
+    <!-- פופאפ פרטי הטבה קומפקטי -->
+    <div class="modal-backdrop" id="benefitModal" onclick="if(event.target === this) closeBenefitModal()">
+        <div class="modal-card benefit-modal-card">
+            <div class="bm-header">
+                <div class="bm-title-group">
+                    <h3 id="bmTitle" class="bm-title">הלנת בודד</h3>
+                    <span id="bmStatusPill" class="status-pill sp-green">מאושר</span>
+                </div>
+                <button type="button" class="modal-close-icon" onclick="closeBenefitModal()" data-tip="סגירה">
+                    <svg class="ico" viewBox="0 0 24 24">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="bm-meta">
+                <span id="bmSubType" class="bm-chip">תת-סוג 20</span>
+                <span id="bmReqId" class="bm-req">REQ-9171-003</span>
+            </div>
+
+            <!-- גריד קומפקטי ומאוזן של כל הנתונים -->
+            <div id="bmGrid" class="bm-grid"></div>
+        </div>
+    </div>
+
     <script>
         const STORAGE_KEY = 'malshabia_demo_state_v9';
         const AUDIT_CODES = ['4002', '9125', '9126', '9142', '9148'];
@@ -2036,7 +2288,8 @@
             '4000': { color: '#9D174D' },
             '9114': { color: '#0D9488' },
             '9116': { color: '#002A99' },
-            '9142': { color: '#64748B' }
+            '9142': { color: '#64748B' },
+            '9171': { color: '#7C3AED' },
         };
 
         const CANDIDATES = [
@@ -2329,7 +2582,36 @@
                 },
                 columns: [{ key: 'subtype', label: 'תת-סוג', required: false }, { key: 'indicator', label: 'מדד בקרה', required: false }, { key: 'note', label: 'הערת מערכת', required: false }],
                 records: [{ id: 91421, start: '01.12.2026', end: 'ללא הגבלה', status: 'תקין', pillClass: 'sp-gray', updatedBy: 'מערכת', updatedAt: '01.12.2026 07:00', data: { subtype: 'כללי', indicator: 'תקין', note: 'מידע לצפייה בלבד' } }]
-            }
+            },
+            {
+                code: '9171',
+                title: 'הטבות',
+                lastUpdated: '27.12.2026',
+                open: true,
+                filterText: '',
+                addLabel: 'יצירת הטבה',
+                permissions: {
+                    phone: { canEdit: false, subtypes: [], actions: [] },
+                    whatsapp: { canEdit: false, subtypes: [], actions: [] },
+                    digital: { canEdit: false, subtypes: [], actions: [] }
+                },
+                columns: [
+                    { key: 'subtype', label: 'תת-סוג', required: true },
+                    { key: 'name', label: 'סוג הטבה', required: true },
+                    { key: 'months', label: 'משך זכאות (חודשים)', required: true },
+                    { key: 'reqId', label: 'מזהה בקשה', required: true }
+                ],
+                records: [
+                    { id: 91711, reqId: 'REQ-9171-001', start: '01.01.2027', end: '31.12.2027', status: 'מאושר', pillClass: 'sp-green', data: { subtype: '1', name: 'תשמ״ש', months: '12', reqId: 'REQ-9171-001' } },
+                    { id: 91712, reqId: 'REQ-9171-002', start: '10.01.2027', end: 'ללא הגבלה', status: 'בתהליך בדיקה', pillClass: 'sp-yellow', data: { subtype: '2', name: 'בודד', months: '24', reqId: 'REQ-9171-002' } },
+                    { id: 91713, reqId: 'REQ-9171-003', start: '05.01.2027', end: 'ללא הגבלה', status: 'מאושר', pillClass: 'sp-green', data: { subtype: '20', name: 'הלנת בודד', months: '18', reqId: 'REQ-9171-003' } },
+                    { id: 91714, reqId: 'REQ-9171-004', start: '01.02.2027', end: 'ללא הגבלה', status: 'ממתין לשיבוץ', pillClass: 'sp-blue', data: { subtype: '26', name: 'דירת אל״ח', months: '12', reqId: 'REQ-9171-004' } },
+                    { id: 91715, reqId: 'REQ-9171-005', start: '01.02.2027', end: 'ללא הגבלה', status: 'מאושר', pillClass: 'sp-green', data: { subtype: '28', name: 'שכ״ד בודד', months: '12', reqId: 'REQ-9171-005' } },
+                    { id: 91716, reqId: 'REQ-9171-006', start: '20.12.2026', end: 'ללא הגבלה', status: 'אושר חלקית', pillClass: 'sp-yellow', data: { subtype: '501', name: 'מענקי עתידים', months: '6', reqId: 'REQ-9171-006' } },
+                    { id: 91717, reqId: 'REQ-9171-007', start: '01.01.2027', end: 'ללא הגבלה', status: 'מאושר', pillClass: 'sp-green', data: { subtype: '96', name: 'פטור משבתות וחגים', months: '36', reqId: 'REQ-9171-007' } },
+                    { id: 91718, reqId: 'REQ-9171-008', start: '01.01.2027', end: 'ללא הגבלה', status: 'פעיל', pillClass: 'sp-green', data: { subtype: '9945', name: 'דמי כיס לשוחר בפנימיה', months: '10', reqId: 'REQ-9171-008' } }
+                ]
+            },
         ];
 
         const DEFAULT_PRESETS = [
@@ -2730,8 +3012,16 @@
         function handleRowClick(code, recId) {
             selectedRowId = recId;
             document.querySelectorAll('tbody tr').forEach(tr => tr.classList.remove('selected'));
-            const row = document.getElementById(`row_${recId}`); if (row) row.classList.add('selected');
-            if (code === '9100') openIndicationDetail(recId); else openRecordModal(code, recId, false);
+            const row = document.getElementById(`row_${recId}`);
+            if (row) row.classList.add('selected');
+
+            if (code === '9171') {
+                const rec = infotypes.find(i => i.code === '9171').records.find(r => r.id === recId);
+                if (rec && rec.reqId) openBenefitDrawer(rec.reqId);
+                return;
+            }
+            if (code === '9100') openIndicationDetail(recId);
+            else openRecordModal(code, recId, false);
         }
 
         function cancelRecord(code, recId) {
@@ -2824,8 +3114,12 @@
                   ${it.columns.map(c => `<td>${rec.data[c.key] || '-'}</td>`).join('')}
                   <td><span class="status-pill ${rec.pillClass}">${rec.status}</span></td>
                   ${showAudit ? `<td>${rec.updatedBy || 'אלה דלל'}</td><td>${rec.updatedAt || it.lastUpdated}</td>` : ''}
-                  <td class="actions-col" onclick="event.stopPropagation()">${allowEditHere ? `<div class="row-actions">${actionBtns}</div>` : ''}</td>
-                </tr>`;
+<td class="actions-col" onclick="event.stopPropagation()">
+  ${it.code === '9171'
+                                ? `<button type="button" class="btn-soft" style="padding:4px 10px; font-size:11.5px; white-space:nowrap;" onclick="openBenefitDrawer('${rec.reqId}')">פרטים נוספים</button>`
+                                : (allowEditHere ? `<div class="row-actions">${actionBtns}</div>` : '')
+                            }
+</td>                </tr>`;
                     }).join('');
 
                 const extraTools = it.code === '4002'
@@ -3014,6 +3308,184 @@
             it.open = true; saveState(); closeFitModal(); showToast('המשרה אושרה ונוספה'); renderAll();
         }
 
+        // דוגמאות מידע להטבות (אינפוטיפ 9171)
+        const benefitsDemo = [
+            {
+                id: 'REQ-9171-001',
+                subType: '1',
+                name: 'תשמ״ש',
+                status: 'מאושר',
+                months: '12',
+                extra: {
+                    'סכום': '₪1,450',
+                    'תאריך מימוש': '01/01/2027',
+                    'תאריך נכונות': '15/12/2026',
+                    'קוד תקרה': 'T-204'
+                }
+            },
+            {
+                id: 'REQ-9171-002',
+                subType: '2',
+                name: 'בודד',
+                status: 'בתהליך בדיקה',
+                months: '24',
+                extra: {
+                    'קוד מאפיין': 'B-11',
+                    'תאריך מימוש': '10/01/2027',
+                    'שכר דירה עקרוני*': 'כן'
+                }
+            },
+            {
+                id: 'REQ-9171-003',
+                subType: '20',
+                name: 'הלנת בודד',
+                status: 'מאושר',
+                months: '18',
+                extra: {
+                    'תאריך מימוש': '05/01/2027'
+                }
+            },
+            {
+                id: 'REQ-9171-004',
+                subType: '26',
+                name: 'דירת אל״ח',
+                status: 'ממתין לשיבוץ',
+                months: '12',
+                extra: {
+                    'סוג דירה': 'דירת חיילים (4 שותפים)',
+                    'עיר 1': 'תל אביב - יפו',
+                    'עיר 2': 'רמת גן',
+                    'עיר 3': 'גבעתיים'
+                }
+            },
+            {
+                id: 'REQ-9171-005',
+                subType: '28',
+                name: 'שכ״ד בודד',
+                status: 'מאושר',
+                months: '12',
+                extra: {
+                    'תאריך מימוש': '01/02/2027',
+                    'אופן תשלום': 'העברה בנקאית חודשית',
+                    'סכום': '₪1,600'
+                }
+            },
+            {
+                id: 'REQ-9171-006',
+                subType: '501',
+                name: 'מענקי עתידים',
+                status: 'אושר חלקית',
+                months: '6',
+                extra: {
+                    'תאריך החלטה': '20/12/2026',
+                    'קוד מאפיין': 'AT-03',
+                    'סכום': '₪2,500'
+                }
+            },
+            {
+                id: 'REQ-9171-007',
+                subType: '96',
+                name: 'פטור משבתות וחגים',
+                status: 'מאושר',
+                months: '36',
+                extra: {
+                    'סיבת סטטוס הטבה': 'אישור מפקד ות״ש',
+                    'ימי לינה': 'שישי, שבת, ערב חג',
+                    'סיבת לינה': 'סיוע משפחתי'
+                }
+            },
+            {
+                id: 'REQ-9171-008',
+                subType: '9945',
+                name: 'דמי כיס לשוחר בפנימיה',
+                status: 'פעיל',
+                months: '10',
+                extra: {
+                    'קוד זכאות': 'SH-99'
+                }
+            }
+        ];
+
+        function renderDrawerFields(container, obj) {
+            container.innerHTML = Object.entries(obj)
+                .map(([label, val]) => `
+      <div class="drawer-field">
+        <div class="drawer-field-label">${label}</div>
+        <div class="drawer-field-value">${val}</div>
+      </div>
+    `).join('');
+        }
+
+        function getBenefitPillClass(status) {
+            if (status.includes('מאושר') || status === 'פעיל') return 'sp-green';
+            if (status.includes('בדיקה') || status.includes('חלקית')) return 'sp-yellow';
+            if (status.includes('ממתין')) return 'sp-blue';
+            return 'sp-gray';
+        }
+
+        function openBenefitModal(reqId) {
+            const item = benefitsDemo.find(b => b.id === reqId);
+            if (!item) return;
+
+            document.getElementById('bmTitle').textContent = item.name;
+            document.getElementById('bmSubType').textContent = `תת-סוג ${item.subType}`;
+            document.getElementById('bmReqId').textContent = item.id;
+
+            const pill = document.getElementById('bmStatusPill');
+            pill.textContent = item.status;
+            pill.className = `status-pill ${getBenefitPillClass(item.status)}`;
+
+            const checkIcon = `<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+            const fields = [
+                { label: 'משך זכאות', value: `${item.months} חודשים`, highlight: false, isBool: false },
+                ...Object.entries(item.extra).map(([rawLabel, rawValue]) => {
+                    const isBool = rawLabel.includes('*') || rawValue === 'כן' || rawValue === 'לא' || typeof rawValue === 'boolean';
+                    const cleanLabel = rawLabel.replace(/\*/g, '').trim();
+                    return {
+                        label: cleanLabel,
+                        value: rawValue,
+                        highlight: cleanLabel === 'סכום',
+                        isBool
+                    };
+                })
+            ];
+
+            const html = fields.map((f, idx) => {
+                const isLastOdd = fields.length % 2 === 1 && idx === fields.length - 1;
+                let valueHtml = `<div class="bm-value">${f.value}</div>`;
+
+                if (f.isBool) {
+                    const isChecked = f.value === true || f.value === 'כן';
+                    valueHtml = `
+                <div class="bm-checkbox-row" aria-checked="${isChecked}">
+                    <span class="bm-checkbox-box ${isChecked ? 'checked' : ''}">
+                        ${isChecked ? checkIcon : ''}
+                    </span>
+                    <span class="bm-checkbox-text">${isChecked ? 'כן' : 'לא'}</span>
+                </div>
+            `;
+                }
+
+                return `
+            <div class="bm-item ${f.highlight ? 'highlight' : ''} ${isLastOdd ? 'full' : ''}">
+                <div class="bm-label">${f.label}</div>
+                ${valueHtml}
+            </div>
+        `;
+            }).join('');
+
+            document.getElementById('bmGrid').innerHTML = html;
+            document.getElementById('benefitModal').classList.add('open');
+        }
+
+        function closeBenefitModal() {
+            document.getElementById('benefitModal').classList.remove('open');
+        }
+
+        // תאימות לקריאות הקיימות מהטבלה
+        const openBenefitDrawer = openBenefitModal;
+        const closeBenefitDrawer = closeBenefitModal;
         loadState();
         syncCandidateTabs();
         renderHero();
